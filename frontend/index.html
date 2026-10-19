@@ -4,12 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compass - Agentic Desktop Search</title>
-    <!-- Modern Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <!-- Local CSS Link -->
-    <link rel="stylesheet" href="/static/index.css?v=3.0">
+    <link rel="stylesheet" href="/static/index.css?v=4.0">
 </head>
 <body>
     <div class="app-layout">
@@ -35,64 +31,49 @@
             <div class="sidebar-main">
                 <div class="sidebar-section">
                     <div class="section-header">
-                        <span class="section-title">Monitored Folders</span>
-                        <span id="horizon-count-badge" class="count-badge">0</span>
+                        <span class="section-title">Folders</span>
+                        <span id="horizon-count-badge" class="count-badge" aria-label="0 monitored folders">0</span>
                     </div>
 
                     <!-- Monitored list container -->
                     <div id="horizons-list" class="horizons-list"></div>
 
-                    <!-- Native Picker Add Folder Button -->
                     <button id="btn-pick-add-folder" class="btn-pick-folder" title="Add folder using native file picker">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="12" y1="5" x2="12" y2="19"></line>
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                         </svg>
-                        <span>Add Folder...</span>
+                        <span>Add folder</span>
                     </button>
                     <div id="folder-validation-error" class="folder-validation-error hidden"></div>
                 </div>
 
-                <!-- Scope & Security Card -->
-                <div class="scope-info-card">
-                    <div class="scope-icon">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        </svg>
-                    </div>
-                    <div class="scope-text">
-                        <span class="scope-title">Protected Storage</span>
-                        <span class="scope-desc">Local-only · Sensitive keys filtered</span>
-                    </div>
-                </div>
             </div>
 
-            <!-- Lower Section: Dedicated Index & Sync Panel -->
+            <!-- Index status and controls -->
             <div class="sidebar-bottom">
                 <div class="index-panel">
                     <div class="index-panel-header">
-                        <span class="index-panel-title">Index Engine</span>
+                        <span class="index-panel-title">Library</span>
                         <span id="index-status-pill" class="index-status-pill">Ready</span>
                     </div>
                     
-                    <!-- Progress Bar & State -->
                     <div class="index-progress-wrapper">
                         <div class="index-progress-bar">
                             <div id="index-progress-fill" class="index-progress-fill"></div>
                         </div>
                         <div class="index-progress-meta">
                             <span id="index-progress-text" class="index-progress-text">Up to date</span>
-                            <button id="btn-toggle-pause" class="btn-pause-inline" title="Pause or Resume indexing">Pause</button>
+                            <button id="btn-toggle-pause" class="btn-pause-inline hidden" title="Pause or resume indexing">Pause</button>
                         </div>
                         <div id="index-error-text" class="index-error-text hidden"></div>
                     </div>
 
                     <div class="index-metrics">
                         <span class="metric-num" id="stat-files-count">0</span>
-                        <span class="metric-txt">files in database</span>
+                        <span class="metric-txt">indexed files</span>
                     </div>
 
-                    <!-- Scan Actions -->
                     <div class="scan-actions">
                         <button id="btn-scan" class="btn-scan" title="Rescan monitored folders for changes">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -102,19 +83,11 @@
                             <span>Rescan</span>
                         </button>
                         <button id="btn-scan-force" class="btn-reindex" title="Force complete re-indexing">
-                            Force Re-index
+                            Full re-index
                         </button>
                     </div>
                 </div>
 
-                <!-- Sidebar Footer -->
-                <div class="sidebar-footer">
-                    <div class="privacy-status" title="Local search engine with automatic zero-trust filtering for keys and private data">
-                        <span class="status-dot"></span>
-                        <span id="privacy-status-label" class="privacy-label">Local & Private</span>
-                    </div>
-                    <span class="version-tag">v0.3.0</span>
-                </div>
             </div>
         </aside>
 
@@ -140,7 +113,7 @@
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input type="text" id="search-input" placeholder="Search files, contents, or concepts..." autocomplete="off" spellcheck="false">
+                        <input type="text" id="search-input" placeholder="Search files, contents, or concepts..." autocomplete="off" spellcheck="false" aria-label="Search files, contents, or concepts" role="combobox" aria-autocomplete="list" aria-controls="results-list" aria-expanded="false">
                         <div class="search-shortcuts">
                             <kbd class="shortcut-key">Esc</kbd>
                         </div>
@@ -158,7 +131,7 @@
                 <!-- Minimalist Search Status / Metadata Bar -->
                 <div id="router-feedback-panel" class="search-status-bar hidden">
                     <div class="status-left">
-                        <span id="results-count-text" class="status-count">Results</span>
+                        <span id="results-count-text" class="status-count" role="status" aria-live="polite">Results</span>
                     </div>
                     <div class="status-right">
                         <span id="router-strategy-badge" class="strategy-badge">Instant</span>
@@ -196,7 +169,7 @@
                     </div>
 
                     <!-- Main Search Results List -->
-                    <div id="results-list" class="results-list">
+                    <div id="results-list" class="results-list" role="listbox" aria-label="Files">
                         <!-- Initial state rendered dynamically by app.js -->
                     </div>
                 </div>
@@ -222,39 +195,37 @@
 
     <!-- First-Run Onboarding Wizard -->
     <div id="onboarding-overlay" class="onboarding-overlay hidden">
-        <div class="onboarding-card">
+        <div class="onboarding-card" role="dialog" aria-modal="true" aria-label="Compass setup">
             <!-- Step 1: Welcome & Privacy -->
             <div id="onboarding-step-1" class="onboarding-step">
                 <div class="wizard-header">
+                    <div class="wizard-kicker"><span class="wizard-kicker-dot"></span>LOCAL-FIRST FILE SEARCH</div>
                     <div class="wizard-icon">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="10"></circle>
                             <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
                         </svg>
                     </div>
-                    <h2>Welcome to Compass</h2>
-                    <p class="wizard-subtitle">Fast, local-first search across your personal files</p>
+                    <h2 id="onboarding-welcome-title">Welcome to Compass</h2>
+                    <p class="wizard-subtitle">Search your files by name, content, or meaning.</p>
                 </div>
-                <div class="privacy-statement-box">
-                    <div class="privacy-bullet">
-                        <span class="bullet-check">✓</span>
-                        <div><strong>100% Offline & Private:</strong> Files are never uploaded to the cloud.</div>
+                <div class="welcome-privacy">
+                    <div class="welcome-privacy-mark" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
                     </div>
-                    <div class="privacy-bullet">
-                        <span class="bullet-check">✓</span>
-                        <div><strong>What is Stored:</strong> Filenames, extracted text, embeddings, and access history.</div>
-                    </div>
-                    <div class="privacy-bullet">
-                        <span class="bullet-check">✓</span>
-                        <div><strong>Stored Locally At:</strong> <span id="privacy-data-dir-path" class="code-path">...</span></div>
+                    <div>
+                        <strong>Your files never leave this device.</strong>
+                        <span>Private search, built around your library.</span>
                     </div>
                 </div>
                 <div class="wizard-actions">
-                    <button id="btn-wizard-next-to-folders" class="btn-wizard-primary">Get Started</button>
+                    <button id="btn-wizard-next-to-folders" class="btn-wizard-primary">Choose folders <span aria-hidden="true">→</span></button>
                     <div class="wizard-secondary-links">
-                        <button id="btn-wizard-skip" class="btn-link">Skip for now</button>
-                        <span class="link-divider">·</span>
-                        <button id="btn-wizard-try-demo" class="btn-link">Try demo mode instead</button>
+                        <button id="btn-wizard-skip" class="btn-link">Maybe later</button>
+                        <button id="btn-wizard-try-demo" class="btn-link">Explore demo</button>
                     </div>
                 </div>
             </div>
@@ -337,6 +308,6 @@
     </div>
 
     <!-- Local JS Link -->
-    <script src="/static/app.js?v=3.0"></script>
+    <script src="/static/app.js?v=4.0"></script>
 </body>
 </html>

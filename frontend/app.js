@@ -11,7 +11,7 @@ const horizonsListDiv = document.getElementById("horizons-list");
 const btnPickAddFolder = document.getElementById("btn-pick-add-folder");
 const folderValidationError = document.getElementById("folder-validation-error");
 
-// Sidebar: Index Engine Panel
+// Sidebar: Library Status & Folder Controls
 const indexStatusPill = document.getElementById("index-status-pill");
 const indexProgressFill = document.getElementById("index-progress-fill");
 const indexProgressText = document.getElementById("index-progress-text");
@@ -19,7 +19,6 @@ const btnTogglePause = document.getElementById("btn-toggle-pause");
 const indexErrorText = document.getElementById("index-error-text");
 const btnScan = document.getElementById("btn-scan");
 const btnScanForce = document.getElementById("btn-scan-force");
-const privacyStatusLabel = document.getElementById("privacy-status-label");
 const appTitleText = document.getElementById("app-title-text");
 const appBadgeText = document.getElementById("app-badge-text");
 
@@ -47,7 +46,6 @@ const onboardingOverlay = document.getElementById("onboarding-overlay");
 const onboardingStep1 = document.getElementById("onboarding-step-1");
 const onboardingStep2 = document.getElementById("onboarding-step-2");
 const onboardingStep3 = document.getElementById("onboarding-step-3");
-const privacyDataDirPath = document.getElementById("privacy-data-dir-path");
 const btnWizardNextToFolders = document.getElementById("btn-wizard-next-to-folders");
 const btnWizardSkip = document.getElementById("btn-wizard-skip");
 const btnWizardSkip2 = document.getElementById("btn-wizard-skip-2");
@@ -73,11 +71,18 @@ const btnConfirmRemoveProceed = document.getElementById("btn-confirm-remove-proc
 let currentRows = [];
 let selectedRowIndex = -1;
 let currentAppMode = "normal";
-let currentDataDir = "";
 let pendingRemovePath = null;
 let indexPollTimer = null;
 let isIndexingActive = false;
 let wizardSelectedFolders = new Set();
+const SEARCH_RESULT_PAGE_SIZE = 6;
+let searchRequestId = 0;
+let recommendationsRequestId = 0;
+let activeSearchQuery = "";
+let activeSearchStrategy = "";
+let isLoadingMoreResults = false;
+let hasMoreSearchResults = false;
+let previousResultsScrollTop = 0;
 
 // --- 1. Security & Auth Guard ---
 
@@ -112,16 +117,17 @@ function formatBytes(bytes) {
 }
 
 function formatRelativeTime(timestamp) {
-    if (!timestamp) return "";
+    const fileTime = Number(timestamp);
+    if (!Number.isFinite(fileTime) || fileTime <= 0) return "";
     const now = Math.floor(Date.now() / 1000);
-    const diff = Math.max(0, now - timestamp);
+    const diff = Math.max(0, now - fileTime);
 
     if (diff < 60) return "Just now";
     if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
     if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
     if (diff < 172800) return "Yesterday";
     
-    const date = new Date(timestamp * 1000);
+    const date = new Date(fileTime * 1000);
     return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
 
@@ -139,16 +145,115 @@ function getFileBadge(fileType) {
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
             </div>`;
     }
+    if ([".xlsx", ".xls", ".csv", ".ods"].includes(ext)) {
+        return `<div class="file-badge file-badge-spreadsheet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg></div>`;
+    }
+    if ([".pptx", ".ppt", ".odp"].includes(ext)) {
+        return `<div class="file-badge file-badge-presentation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 16V8h4a3 3 0 0 1 0 6H8"></path></svg></div>`;
+    }
+    if ([".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".bmp"].includes(ext)) {
+        return `<div class="file-badge file-badge-image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></div>`;
+    }
+    if ([".zip", ".7z", ".rar", ".tar", ".gz"].includes(ext)) {
+        return `<div class="file-badge file-badge-archive"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v3M3 7h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path><path d="M10 7v3h4V7m-4 3v3h4v-3"></path></svg></div>`;
+    }
     if ([".py", ".js", ".ts", ".html", ".css", ".java", ".c", ".cpp", ".json", ".yaml", ".yml"].includes(ext)) {
         return `
             <div class="file-badge file-badge-code" title="Code Source">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
             </div>`;
     }
+
     return `
         <div class="file-badge file-badge-text" title="Document">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
         </div>`;
+}
+
+function createResultRow(result, index, strategy = "") {
+    const row = document.createElement("div");
+    row.className = "result-row";
+    row.id = `file-result-${index}`;
+    row.dataset.index = index;
+    row.dataset.filepath = result.filepath || "";
+    row.setAttribute("role", "option");
+    row.setAttribute("aria-selected", "false");
+
+    const badgeTemplate = document.createElement("template");
+    badgeTemplate.innerHTML = getFileBadge(result.file_type);
+    const badge = badgeTemplate.content.firstElementChild;
+    if (badge) {
+        badge.setAttribute("aria-hidden", "true");
+        row.appendChild(badge);
+    }
+
+    const info = document.createElement("div");
+    info.className = "file-info";
+
+    const nameRow = document.createElement("div");
+    nameRow.className = "file-name-row";
+    const name = document.createElement("span");
+    name.className = "file-name";
+    name.textContent = result.filename || result.filepath || "Unnamed file";
+    name.title = name.textContent;
+    nameRow.appendChild(name);
+
+    const metadata = document.createElement("div");
+    metadata.className = "match-meta";
+    if (strategy) {
+        const strategyBadge = document.createElement("span");
+        strategyBadge.className = `strategy-label strategy-${strategy}`;
+        strategyBadge.textContent = strategy;
+        metadata.appendChild(strategyBadge);
+    }
+    if (Number.isFinite(result.file_size)) {
+        const size = document.createElement("span");
+        size.className = "file-size";
+        size.textContent = formatBytes(result.file_size);
+        metadata.appendChild(size);
+    }
+    const fileType = result.file_type || "";
+    if (fileType) {
+        const type = document.createElement("span");
+        type.className = "file-type";
+        type.textContent = fileType.toUpperCase().replace(/^\./, "");
+        metadata.appendChild(type);
+    }
+    const time = formatRelativeTime(result.modified_at);
+    if (time) {
+        const modified = document.createElement("span");
+        modified.className = "file-time";
+        modified.textContent = time;
+        metadata.appendChild(modified);
+    }
+    if (metadata.childElementCount > 0) nameRow.appendChild(metadata);
+    info.appendChild(nameRow);
+
+    const path = document.createElement("div");
+    path.className = "file-path";
+    path.textContent = result.filepath || "";
+    path.title = path.textContent;
+    info.appendChild(path);
+
+    row.appendChild(info);
+    row.addEventListener("click", () => {
+        selectRow(index);
+        if (row.dataset.filepath) logFileAccessAndLaunch(row.dataset.filepath);
+    });
+    return row;
+    }
+
+    function renderEmptyState(title, description) {
+    const state = document.createElement("div");
+    state.className = "empty-state";
+    const heading = document.createElement("p");
+    heading.className = "empty-text";
+    heading.textContent = title;
+    const details = document.createElement("p");
+    details.className = "empty-subtext";
+    details.textContent = description;
+    state.append(heading, details);
+    resultsList.replaceChildren(state);
 }
 
 // --- 3. System Info & Mode Management ---
@@ -160,24 +265,16 @@ async function checkSystemInfo() {
         if (response.ok) {
             const data = await response.json();
             currentAppMode = data.mode || "normal";
-            currentDataDir = data.data_dir || "";
-
-            if (privacyDataDirPath) {
-                privacyDataDirPath.textContent = currentDataDir;
-            }
-
             if (currentAppMode === "demo") {
                 document.title = "Compass (Demo) - Agentic Desktop Search";
                 if (demoModeBanner) demoModeBanner.classList.remove("hidden");
                 if (appBadgeText) appBadgeText.textContent = "Demo Mode";
-                if (privacyStatusLabel) privacyStatusLabel.textContent = "Demo Profile";
                 loadSuggestedQueries();
             } else {
                 document.title = "Compass - Agentic Desktop Search";
                 if (demoModeBanner) demoModeBanner.classList.add("hidden");
                 if (demoTryThesePanel) demoTryThesePanel.classList.add("hidden");
                 if (appBadgeText) appBadgeText.textContent = "Desktop Search";
-                if (privacyStatusLabel) privacyStatusLabel.textContent = "Local & Private";
             }
         }
     } catch (e) {
@@ -278,37 +375,83 @@ async function loadHorizons() {
             const data = await response.json();
             const horizons = data.monitored || [];
             
-            if (horizonCountBadge) horizonCountBadge.textContent = horizons.length;
+            if (horizonCountBadge) {
+                horizonCountBadge.textContent = horizons.length;
+                horizonCountBadge.setAttribute(
+                    "aria-label",
+                    `${horizons.length} monitored ${horizons.length === 1 ? "folder" : "folders"}`
+                );
+            }
             
-            horizonsListDiv.innerHTML = "";
+            horizonsListDiv.replaceChildren();
             horizons.forEach(h => {
                 const item = document.createElement("div");
                 item.className = "horizon-item";
                 const isWatching = h.watching !== false;
-                item.innerHTML = `
-                    <div class="horizon-details" title="${h.path}">
-                        <svg class="horizon-folder-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                        </svg>
-                        <div class="horizon-text">
-                            <span class="horizon-name">${h.label || h.path}</span>
-                            <div style="display:flex;align-items:center;gap:8px;">
-                                <span class="horizon-files">${h.file_count || 0} files</span>
-                                <span class="watching-badge" title="${isWatching ? 'Active directory watcher' : 'Observer idle'}">
-                                    <span class="watching-dot" style="background:${isWatching ? '#10b981' : '#64748b'}"></span>
-                                    <span>${isWatching ? 'Watching' : 'Idle'}</span>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="horizon-del-btn" title="Remove folder">&times;</button>
-                `;
-                
-                item.querySelector(".horizon-del-btn").addEventListener("click", (e) => {
+                const label = h.label || h.path || "Folder";
+                const details = document.createElement("div");
+                details.className = "horizon-details";
+                details.title = h.path || label;
+
+                const folderIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                folderIcon.setAttribute("class", "horizon-folder-icon");
+                folderIcon.setAttribute("width", "15");
+                folderIcon.setAttribute("height", "15");
+                folderIcon.setAttribute("viewBox", "0 0 24 24");
+                folderIcon.setAttribute("fill", "none");
+                folderIcon.setAttribute("stroke", "currentColor");
+                folderIcon.setAttribute("stroke-width", "1.8");
+                folderIcon.setAttribute("stroke-linecap", "round");
+                folderIcon.setAttribute("stroke-linejoin", "round");
+                folderIcon.setAttribute("aria-hidden", "true");
+                const folderPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                folderPath.setAttribute("d", "M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z");
+                folderIcon.appendChild(folderPath);
+                details.appendChild(folderIcon);
+
+                const text = document.createElement("div");
+                text.className = "horizon-text";
+                const name = document.createElement("span");
+                name.className = "horizon-name";
+                name.textContent = label;
+                name.title = label;
+                text.appendChild(name);
+
+                const metadata = document.createElement("div");
+                metadata.className = "horizon-meta";
+                const fileCount = document.createElement("span");
+                fileCount.className = "horizon-files";
+                const files = Number(h.file_count) || 0;
+                fileCount.textContent = `${files} ${files === 1 ? "file" : "files"}`;
+                metadata.appendChild(fileCount);
+                const watcher = document.createElement("span");
+                watcher.className = `watching-badge${isWatching ? " is-watching" : ""}`;
+                watcher.title = isWatching ? "Folder is being monitored" : "Folder watcher is idle";
+                watcher.setAttribute("role", "img");
+                watcher.setAttribute("aria-label", isWatching ? "Watching" : "Idle");
+                const watcherDot = document.createElement("span");
+                watcherDot.className = "watching-dot";
+                watcherDot.setAttribute("aria-hidden", "true");
+                watcher.appendChild(watcherDot);
+                const watcherLabel = document.createElement("span");
+                watcherLabel.textContent = isWatching ? "Watching" : "Idle";
+                watcher.appendChild(watcherLabel);
+                metadata.appendChild(watcher);
+                text.appendChild(metadata);
+                details.appendChild(text);
+                item.appendChild(details);
+
+                const removeButton = document.createElement("button");
+                removeButton.className = "horizon-del-btn";
+                removeButton.type = "button";
+                removeButton.title = `Remove ${label}`;
+                removeButton.setAttribute("aria-label", `Remove monitored folder ${label}`);
+                removeButton.textContent = "×";
+                removeButton.addEventListener("click", (e) => {
                     e.stopPropagation();
                     openConfirmRemoveModal(h.path);
                 });
-                
+                item.appendChild(removeButton);
                 horizonsListDiv.appendChild(item);
             });
 
@@ -453,6 +596,13 @@ async function pollIndexStatus() {
             // Update Pause/Resume button
             if (btnTogglePause) {
                 btnTogglePause.textContent = isPaused ? "Resume" : "Pause";
+                btnTogglePause.classList.toggle("hidden", !isIndexingActive && !isPaused);
+            }
+
+            const progressWrapper = indexProgressText && indexProgressText.closest(".index-progress-wrapper");
+            if (progressWrapper) {
+                progressWrapper.classList.toggle("is-active", isIndexingActive);
+                progressWrapper.classList.toggle("is-paused", isPaused);
             }
 
             // Update Error Banner
@@ -671,9 +821,16 @@ async function startWizardIndexing() {
 // --- 7. Search Execution & Ranking Feedback ---
 
 async function executeSearch() {
+    const requestId = ++searchRequestId;
     const query = searchInput.value.trim();
+    activeSearchQuery = query;
+    isLoadingMoreResults = false;
+    hasMoreSearchResults = false;
+    if (query) recommendationsRequestId++;
 
     if (!query) {
+        searchInput.setAttribute("aria-expanded", "false");
+        searchInput.removeAttribute("aria-activedescendant");
         routerFeedbackPanel.classList.add("hidden");
         if (currentAppMode === "demo" && demoTryThesePanel) {
             demoTryThesePanel.classList.remove("hidden");
@@ -686,85 +843,54 @@ async function executeSearch() {
     if (emptyFoldersCta) emptyFoldersCta.classList.add("hidden");
 
     try {
-        const response = await fetch(`/api/search?query=${encodeURIComponent(query)}&limit=12`);
+        const response = await fetch(`/api/search?query=${encodeURIComponent(query)}&limit=${SEARCH_RESULT_PAGE_SIZE}`);
+        if (requestId !== searchRequestId || searchInput.value.trim() !== query) return;
         if (!checkAuthResponse(response)) return;
-        
-        if (response.ok) {
-            const data = await response.json();
-            const results = data.results || [];
-            
-            // Update Router Feedback Bar
-            routerFeedbackPanel.classList.remove("hidden");
-            resultsCountText.textContent = `${results.length} result${results.length === 1 ? '' : 's'}`;
-            
-            const strategy = data.strategy || "hybrid";
-            routerStrategyBadge.textContent = strategy.toUpperCase();
-            routerStrategyBadge.className = `strategy-badge strategy-${strategy}`;
-            
-            routerLatencyValue.textContent = `${(data.latency_ms || 0).toFixed(1)} ms`;
-
-            // Render Results List
-            resultsList.innerHTML = "";
-            currentRows = [];
-            selectedRowIndex = -1;
-
-            if (results.length === 0) {
-                resultsList.innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg>
-                        </div>
-                        <p class="empty-text">No documents matching "${query}"</p>
-                        <p class="empty-subtext">Check your spelling or try broader concept keywords.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            results.forEach((r, idx) => {
-                const row = document.createElement("div");
-                row.className = "result-row";
-                row.dataset.index = idx;
-                row.dataset.filepath = r.filepath;
-
-                const badge = getFileBadge(r.file_type);
-                const sizeStr = formatBytes(r.file_size);
-                const timeStr = formatRelativeTime(r.modified_at);
-
-                row.innerHTML = `
-                    ${badge}
-                    <div class="file-info">
-                        <div class="file-name-row">
-                            <span class="file-name">${r.filename}</span>
-                            <div class="match-meta">
-                                ${r.score !== undefined ? `<span class="score-badge">${(r.score).toFixed(2)}</span>` : ""}
-                                <span class="file-size">${sizeStr}</span>
-                                <span class="file-time">${timeStr}</span>
-                            </div>
-                        </div>
-                        <div class="file-path">${r.filepath}</div>
-                        ${r.snippet ? `<div class="file-snippet">${r.snippet}</div>` : ""}
-                    </div>
-                `;
-
-                row.addEventListener("click", () => {
-                    selectRow(idx);
-                    logFileAccessAndLaunch(r.filepath);
-                });
-
-                resultsList.appendChild(row);
-                currentRows.push(row);
-            });
-
-            if (currentRows.length > 0) {
-                selectRow(0);
-            }
+        if (!response.ok) {
+            throw new Error(`Search failed (${response.status}). Please try again.`);
         }
+        const data = await response.json();
+        const results = data.results || [];
+        hasMoreSearchResults = results.length === SEARCH_RESULT_PAGE_SIZE;
+
+        routerFeedbackPanel.classList.remove("hidden");
+        resultsCountText.textContent = hasMoreSearchResults
+            ? `Showing first ${results.length} results · scroll for more`
+            : `${results.length} result${results.length === 1 ? "" : "s"}`;
+
+        const strategy = data.strategy || data.strategy_chosen || "hybrid";
+        activeSearchStrategy = strategy;
+        routerStrategyBadge.textContent = strategy.toUpperCase();
+        routerStrategyBadge.className = `strategy-badge strategy-${strategy}`;
+        routerLatencyValue.textContent = `${(data.latency_ms || 0).toFixed(1)} ms`;
+
+        resultsList.replaceChildren();
+        resultsList.scrollTop = 0;
+        previousResultsScrollTop = 0;
+        currentRows = [];
+        selectedRowIndex = -1;
+        searchInput.setAttribute("aria-expanded", "true");
+        searchInput.removeAttribute("aria-activedescendant");
+
+        if (results.length === 0) {
+            renderEmptyState(`No documents matching "${query}"`, "Check your spelling or try broader search terms.");
+            return;
+        }
+
+        results.forEach((result, index) => {
+            const row = createResultRow(result, index, strategy);
+            resultsList.appendChild(row);
+            currentRows.push(row);
+        });
+        selectRow(0);
     } catch (e) {
+        if (requestId !== searchRequestId || searchInput.value.trim() !== query) return;
         console.error("Search request failed:", e);
+        currentRows = [];
+        selectedRowIndex = -1;
+        hasMoreSearchResults = false;
+        searchInput.setAttribute("aria-expanded", "false");
+        renderEmptyState("Search couldn't be completed", "Check that Compass is running, then try again.");
     }
 }
 
@@ -772,69 +898,92 @@ async function executeSearch() {
 
 async function loadRecommendations() {
     if (searchInput.value.trim()) return;
+    const requestId = ++recommendationsRequestId;
 
     if (!suggestionsToggle || !suggestionsToggle.checked) {
-        resultsList.innerHTML = "";
+        resultsList.replaceChildren();
         currentRows = [];
+        selectedRowIndex = -1;
+        searchInput.setAttribute("aria-expanded", "false");
         return;
     }
 
     try {
         const response = await fetch("/api/recommendations?limit=6");
+        if (requestId !== recommendationsRequestId || searchInput.value.trim()) return;
         if (!checkAuthResponse(response)) return;
-        if (response.ok) {
-            const data = await response.json();
-            const recs = data.recommendations || [];
-
-            resultsList.innerHTML = "";
-            currentRows = [];
-
-            if (recs.length === 0) return;
-
-            const sectionHeader = document.createElement("div");
-            sectionHeader.className = "section-header-row";
-            sectionHeader.innerHTML = `<span>Recent & Suggested Files</span>`;
-            resultsList.appendChild(sectionHeader);
-
-            recs.forEach((r, idx) => {
-                const row = document.createElement("div");
-                row.className = "result-row";
-                row.dataset.index = idx;
-                row.dataset.filepath = r.filepath;
-
-                const badge = getFileBadge(r.file_type);
-                const sizeStr = formatBytes(r.file_size);
-                const timeStr = formatRelativeTime(r.modified_at);
-
-                row.innerHTML = `
-                    ${badge}
-                    <div class="file-info">
-                        <div class="file-name-row">
-                            <span class="file-name">${r.filename}</span>
-                            <div class="match-meta">
-                                <span class="file-size">${sizeStr}</span>
-                                <span class="file-time">${timeStr}</span>
-                            </div>
-                        </div>
-                        <div class="file-path">${r.filepath}</div>
-                    </div>
-                `;
-
-                row.addEventListener("click", () => {
-                    selectRow(idx);
-                    logFileAccessAndLaunch(r.filepath);
-                });
-
-                resultsList.appendChild(row);
-                currentRows.push(row);
-            });
-
-            if (currentRows.length > 0) {
-                selectRow(0);
-            }
+        if (!response.ok) {
+            throw new Error(`Recommendations failed (${response.status}).`);
         }
+        const data = await response.json();
+        const recs = data.recommendations || [];
+
+        resultsList.replaceChildren();
+        currentRows = [];
+        selectedRowIndex = -1;
+        searchInput.setAttribute("aria-expanded", recs.length > 0 ? "true" : "false");
+
+        if (recs.length === 0) {
+            renderEmptyState("No suggestions yet", "Search for a file or add a monitored folder to get started.");
+            return;
+        }
+
+        const resultGroup = document.createElement("div");
+        resultGroup.className = "result-group";
+        resultGroup.setAttribute("role", "group");
+        resultGroup.setAttribute("aria-label", "Recent and suggested files");
+        const sectionHeader = document.createElement("h2");
+        sectionHeader.className = "result-section-heading";
+        sectionHeader.textContent = "Recent and suggested files";
+        resultGroup.appendChild(sectionHeader);
+
+        recs.forEach((result, index) => {
+            const row = createResultRow(result, index);
+            resultGroup.appendChild(row);
+            currentRows.push(row);
+        });
+        resultsList.appendChild(resultGroup);
+        selectRow(0);
     } catch (e) {
+        if (requestId !== recommendationsRequestId || searchInput.value.trim()) return;
         console.error("Failed to load recommendations:", e);
+        searchInput.setAttribute("aria-expanded", "false");
+        renderEmptyState("Suggestions couldn't be loaded", "Try again in a moment.");
+    }
+}
+
+async function loadMoreSearchResults() {
+    if (isLoadingMoreResults || !hasMoreSearchResults || !activeSearchQuery) return;
+
+    const requestId = searchRequestId;
+    const previousCount = currentRows.length;
+    const nextLimit = previousCount + SEARCH_RESULT_PAGE_SIZE;
+    isLoadingMoreResults = true;
+
+    try {
+        const response = await fetch(`/api/search?query=${encodeURIComponent(activeSearchQuery)}&limit=${nextLimit}`);
+        if (requestId !== searchRequestId || searchInput.value.trim() !== activeSearchQuery) return;
+        if (!checkAuthResponse(response)) return;
+        if (!response.ok) throw new Error(`Search failed (${response.status}).`);
+
+        const data = await response.json();
+        const results = data.results || [];
+        hasMoreSearchResults = results.length === nextLimit;
+        results.slice(previousCount).forEach((result, index) => {
+            const row = createResultRow(result, previousCount + index, activeSearchStrategy);
+            resultsList.appendChild(row);
+            currentRows.push(row);
+        });
+        resultsCountText.textContent = hasMoreSearchResults
+            ? `Showing ${results.length} results · scroll for more`
+            : `${results.length} result${results.length === 1 ? "" : "s"}`;
+    } catch (e) {
+        if (requestId === searchRequestId) {
+            console.error("Failed to load more search results:", e);
+            resultsCountText.textContent = "Couldn't load more results. Scroll to retry.";
+        }
+    } finally {
+        if (requestId === searchRequestId) isLoadingMoreResults = false;
     }
 }
 
@@ -857,26 +1006,66 @@ function selectRow(index) {
     currentRows.forEach((r, i) => {
         if (i === index) {
             r.classList.add("is-selected");
-            r.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            r.setAttribute("aria-selected", "true");
+            searchInput.setAttribute("aria-activedescendant", r.id);
+            const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+            r.scrollIntoView({ block: "nearest", behavior });
         } else {
             r.classList.remove("is-selected");
+            r.setAttribute("aria-selected", "false");
         }
     });
     selectedRowIndex = index;
 }
 
-window.addEventListener("keydown", (e) => {
-    if (currentRows.length === 0) return;
+resultsList.addEventListener("scroll", () => {
+    const currentScrollTop = resultsList.scrollTop;
+    const remainingScroll = resultsList.scrollHeight - resultsList.scrollTop - resultsList.clientHeight;
+    const scrollingDown = currentScrollTop > previousResultsScrollTop;
+    previousResultsScrollTop = currentScrollTop;
+    if (scrollingDown && remainingScroll < 32) loadMoreSearchResults();
+});
 
-    if (e.key === "ArrowDown") {
+resultsList.addEventListener("wheel", (event) => {
+    const remainingScroll = resultsList.scrollHeight - resultsList.scrollTop - resultsList.clientHeight;
+    if (event.deltaY > 0 && remainingScroll <= Math.max(8, event.deltaY)) {
+        event.preventDefault();
+        loadMoreSearchResults();
+    }
+});
+
+resultsList.addEventListener("touchmove", () => {
+    const remainingScroll = resultsList.scrollHeight - resultsList.scrollTop - resultsList.clientHeight;
+    if (remainingScroll < 24) loadMoreSearchResults();
+}, { passive: true });
+
+resultsList.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" && currentRows.length > 0) {
+        event.preventDefault();
+        selectRow(selectedRowIndex < currentRows.length - 1 ? selectedRowIndex + 1 : 0);
+    } else if (event.key === "ArrowUp" && currentRows.length > 0) {
+        event.preventDefault();
+        selectRow(selectedRowIndex > 0 ? selectedRowIndex - 1 : currentRows.length - 1);
+    } else if (event.key === "Enter" && selectedRowIndex >= 0 && selectedRowIndex < currentRows.length) {
+        event.preventDefault();
+        const path = currentRows[selectedRowIndex].dataset.filepath;
+        if (path) logFileAccessAndLaunch(path);
+    }
+});
+
+window.addEventListener("keydown", (e) => {
+    const searchHasFocus = document.activeElement === searchInput;
+    if (!searchHasFocus) return;
+
+    if (currentRows.length > 0 && e.key === "ArrowDown") {
         e.preventDefault();
         const nextIndex = selectedRowIndex < currentRows.length - 1 ? selectedRowIndex + 1 : 0;
         selectRow(nextIndex);
-    } else if (e.key === "ArrowUp") {
+    } else if (currentRows.length > 0 && e.key === "ArrowUp") {
         e.preventDefault();
         const prevIndex = selectedRowIndex > 0 ? selectedRowIndex - 1 : currentRows.length - 1;
         selectRow(prevIndex);
-    } else if (e.key === "Enter") {
+    } else if (currentRows.length > 0 && e.key === "Enter") {
         if (selectedRowIndex >= 0 && selectedRowIndex < currentRows.length) {
             e.preventDefault();
             const selectedRow = currentRows[selectedRowIndex];
@@ -884,7 +1073,7 @@ window.addEventListener("keydown", (e) => {
             if (path) logFileAccessAndLaunch(path);
         }
     } else if (e.key === "Escape") {
-        if (searchInput.value) {
+        if (searchHasFocus && searchInput.value) {
             e.preventDefault();
             searchInput.value = "";
             executeSearch();
@@ -896,6 +1085,9 @@ window.addEventListener("keydown", (e) => {
 
 let searchDebounceTimer;
 searchInput.addEventListener("input", () => {
+    searchRequestId++;
+    hasMoreSearchResults = false;
+    isLoadingMoreResults = false;
     clearTimeout(searchDebounceTimer);
     searchDebounceTimer = setTimeout(executeSearch, 200);
 });
