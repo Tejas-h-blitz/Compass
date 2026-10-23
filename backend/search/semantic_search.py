@@ -119,7 +119,11 @@ def delete_file_embeddings(filepath: str):
     collection = get_chroma_collection()
     collection.delete(where={"filepath": filepath})
 
-def semantic_search(query: str, limit: int = 20) -> List[Dict[str, Any]]:
+def semantic_search(
+    query: str,
+    limit: int = 20,
+    allowed_filepaths: Optional[List[str]] = None,
+) -> List[Dict[str, Any]]:
     """
     Performs vector search in ChromaDB.
     Retrieves matching chunks, groups them by file path, and aggregates their scores.
@@ -132,11 +136,31 @@ def semantic_search(query: str, limit: int = 20) -> List[Dict[str, Any]]:
     
     # Query ChromaDB. We request more results than our output limit
     # because a single file might have multiple matching chunks.
-    raw_results = collection.query(
-        query_embeddings=[query_embedding],
-        n_results=min(limit * 3, 100),
-        include=["documents", "metadatas", "distances"]
-    )
+    total_chunks = collection.count()
+    if allowed_filepaths is not None and not allowed_filepaths:
+        return []
+
+    query_args = {
+        "query_embeddings": [query_embedding],
+        "include": ["documents", "metadatas", "distances"],
+    }
+    if allowed_filepaths is not None:
+        query_args["where"] = {"filepath": {"$in": allowed_filepaths}}
+        n_results = min(total_chunks, max(limit * 3, limit))
+    else:
+        n_results = min(limit * 3, 100)
+
+    if n_results == 0:
+        return []
+    raw_results = collection.query(n_results=n_results, **query_args)
+    if allowed_filepaths is not None:
+        while (
+            len(raw_results["ids"][0]) == n_results
+            and n_results < total_chunks
+            and len({m["filepath"] for m in raw_results["metadatas"][0]}) < limit
+        ):
+            n_results = min(total_chunks, max(n_results + 1, n_results * 2))
+            raw_results = collection.query(n_results=n_results, **query_args)
     
     if not raw_results or not raw_results["ids"] or not raw_results["ids"][0]:
         return []

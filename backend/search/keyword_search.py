@@ -1,7 +1,7 @@
 import sqlite3
 import os
 import sys
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from backend.models.db import get_db_connection
@@ -28,7 +28,11 @@ def clean_fts_query(query: str) -> str:
     query_terms = [f"{w}*" for w in words]
     return " AND ".join(query_terms)
 
-def keyword_search(query: str, limit: int = 20) -> List[Dict[str, Any]]:
+def keyword_search(
+    query: str,
+    limit: int = 20,
+    allowed_filepaths: Optional[List[str]] = None,
+) -> List[Dict[str, Any]]:
     """
     Performs lexical search using SQLite FTS5.
     Returns files ranked by normalized BM25 score.
@@ -39,6 +43,8 @@ def keyword_search(query: str, limit: int = 20) -> List[Dict[str, Any]]:
     """
     cleaned_query = clean_fts_query(query)
     if not cleaned_query:
+        return []
+    if allowed_filepaths is not None and not allowed_filepaths:
         return []
         
     conn = get_db_connection()
@@ -61,10 +67,18 @@ def keyword_search(query: str, limit: int = 20) -> List[Dict[str, Any]]:
             FROM files_fts
             JOIN files f ON f.id = files_fts.rowid
             WHERE files_fts MATCH ?
+            {path_filter}
             ORDER BY raw_score DESC
             LIMIT ?
         """
-        cursor.execute(sql, (cleaned_query, limit))
+        path_filter = ""
+        params: List[Any] = [cleaned_query]
+        if allowed_filepaths is not None:
+            path_filter = f" AND f.filepath IN ({','.join('?' for _ in allowed_filepaths)})"
+            params.extend(allowed_filepaths)
+        sql = sql.format(path_filter=path_filter)
+        params.append(limit)
+        cursor.execute(sql, params)
         rows = cursor.fetchall()
         
         if not rows:
