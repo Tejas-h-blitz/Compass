@@ -7,14 +7,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".
 from backend.models.db import log_query_decision
 from backend.search.keyword_search import keyword_search
 from backend.search.semantic_search import semantic_search
-
-# List of semantic markers that indicate the user is looking for a concept,
-# topic, or abstract memory, rather than an exact file name or exact word.
-SEMANTIC_MARKERS = [
-    "that thing", "something about", "i remember", "looking for", 
-    "concept of", "topic on", "idea behind", "details about", 
-    "summarize", "find documents discussing"
-]
+from backend.router.markers import SEMANTIC_MARKERS
 
 # File extensions that we index and might match filename queries
 KNOWN_EXTENSIONS = {
