@@ -120,6 +120,8 @@ def init_db():
     """)
 
     conn.commit()
+    from backend.models.migrations import run_migrations
+    run_migrations(conn)
     conn.close()
 
 def insert_or_update_file(
@@ -174,6 +176,8 @@ def insert_or_update_file(
             """, (file_id, filepath, filename, content))
             
         conn.commit()
+        from backend.search.generation import bump_index_generation
+        bump_index_generation()
         return file_id
     except Exception as e:
         conn.rollback()
@@ -196,6 +200,8 @@ def delete_file(filepath: str):
             cursor.execute("DELETE FROM files WHERE id = ?", (file_id,))
             cursor.execute("DELETE FROM files_fts WHERE rowid = ?", (file_id,))
             conn.commit()
+            from backend.search.generation import bump_index_generation
+            bump_index_generation()
     except Exception as e:
         conn.rollback()
         raise e
@@ -261,6 +267,8 @@ def log_file_access(filepath: str):
             VALUES (?, ?)
         """, (norm_path, time.time()))
         conn.commit()
+        from backend.search.generation import bump_access_generation
+        bump_access_generation()
     except Exception as e:
         conn.rollback()
         print(f"Error logging file access: {e}")
@@ -516,4 +524,3 @@ def get_recent_and_frequent_files(limit: int = 8) -> List[Dict[str, Any]]:
         return candidates
     finally:
         conn.close()
-

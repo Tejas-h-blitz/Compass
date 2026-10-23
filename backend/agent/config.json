@@ -1,0 +1,14 @@
+{
+  "tau_kw": 0.8,
+  "delta_kw": 0.2,
+  "tau_sem": 0.7,
+  "delta_fused": 0.12,
+  "agreement_min": 0.3333333333333333,
+  "rerank_top_k": 20,
+  "rerank_enabled": true,
+  "latency_budget_ms": 1500,
+  "max_steps": 4,
+  "candidate_pool": 50,
+  "recent_days": 14,
+  "week_start": "Monday"
+}

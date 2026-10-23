@@ -18,6 +18,7 @@ from typing import Optional, List
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from backend.scanner.scanner import scan_directory, scan_all_monitored, is_path_security_blacklisted
 from backend.router.router import route_and_search
+from backend.agent.config import SEARCH_MODES
 from backend.models.db import (
     log_file_access, get_db_connection, add_monitored_path, 
     get_monitored_paths, remove_monitored_path
@@ -417,20 +418,62 @@ def api_scan(req: ScanRequest):
         )
 
 @app.get("/api/search", dependencies=[Depends(verify_session)])
-def api_search(query: str, limit: int = 10, personalize: bool = True):
+def api_search(
+    query: str,
+    limit: int = 10,
+    personalize: bool = True,
+    mode: Optional[str] = None,
+    ignore_filters: Optional[str] = None,
+):
     """
-    Executes search query using dynamic router.
+    Executes a search query using the selected retrieval mode.
     """
+    from backend.settings import load_settings
+
+    selected_mode = mode if mode is not None else load_settings().get("search_mode", "agent")
+    if selected_mode not in SEARCH_MODES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Mode must be one of: {', '.join(SEARCH_MODES)}.",
+        )
+
+    ignored_filters = ()
+    if ignore_filters:
+        ignored_filters = tuple(sorted({item.strip() for item in ignore_filters.split(",") if item.strip()}))
+        invalid_filters = set(ignored_filters) - {"type", "date"}
+        if invalid_filters:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="ignore_filters may contain only 'type' and 'date'.",
+            )
+
     if not query.strip():
-        return {
+        empty_result = {
             "query": query,
+            "mode": selected_mode,
             "strategy_chosen": "keyword",
             "latency_ms": 0.0,
             "results": []
         }
+        if ignored_filters:
+            empty_result["ignore_filters"] = list(ignored_filters)
+        return empty_result
         
     try:
-        res = route_and_search(query, limit=limit, personalize=personalize)
+        forced_strategy = {
+            "hybrid": "hybrid",
+            "keyword": "keyword",
+            "semantic": "semantic",
+        }.get(selected_mode)
+        res = route_and_search(
+            query,
+            limit=limit,
+            personalize=personalize,
+            force_strategy=forced_strategy,
+        )
+        res["mode"] = selected_mode
+        if ignored_filters:
+            res["ignore_filters"] = list(ignored_filters)
         return res
     except Exception as e:
         logger.error(f"Error searching for query '{query}': {e}")

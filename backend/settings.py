@@ -7,7 +7,9 @@ from backend.paths import settings_path as get_default_settings_path
 logger = logging.getLogger(__name__)
 
 DEFAULT_SETTINGS: Dict[str, Any] = {
-    "hotkey": "ctrl+alt+space"
+    "hotkey": "ctrl+alt+space",
+    "search_mode": "agent",
+    "rerank_enabled": True,
 }
 
 def load_settings(path: Optional[str] = None) -> Dict[str, Any]:
