@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compass - Agentic Desktop Search</title>
     <!-- Local CSS Link -->
-    <link rel="stylesheet" href="/static/index.css?v=4.0">
+    <link rel="stylesheet" href="/static/index.css?v=4.1">
 </head>
 <body>
     <div class="app-layout">
@@ -125,6 +125,17 @@
                             <span class="toggle-switch"></span>
                             <span class="toggle-text">Suggestions</span>
                         </label>
+                        <details class="advanced-search">
+                            <summary>Search mode</summary>
+                            <label for="search-mode-select">Retrieval strategy</label>
+                            <select id="search-mode-select" aria-label="Search mode">
+                                <option value="agent">Agent (adaptive)</option>
+                                <option value="router">Router (legacy)</option>
+                                <option value="hybrid">Always hybrid</option>
+                                <option value="keyword">Keyword</option>
+                                <option value="semantic">Semantic</option>
+                            </select>
+                        </details>
                     </div>
                 </div>
 
@@ -133,6 +144,15 @@
                     <div class="status-left">
                         <span id="results-count-text" class="status-count" role="status" aria-live="polite">Results</span>
                     </div>
+
+                    <section id="search-plan-panel" class="search-plan-panel hidden" aria-label="Search plan">
+                        <div id="search-plan-chips" class="search-plan-chips"></div>
+                        <div id="search-warnings" class="search-warnings" role="status"></div>
+                        <details id="search-trace" class="search-trace">
+                            <summary>How Compass searched</summary>
+                            <ol id="search-trace-steps"></ol>
+                        </details>
+                    </section>
                     <div class="status-right">
                         <span id="router-strategy-badge" class="strategy-badge">Instant</span>
                         <span id="router-latency-value" class="latency-badge">0.0 ms</span>
@@ -308,6 +328,6 @@
     </div>
 
     <!-- Local JS Link -->
-    <script src="/static/app.js?v=4.0"></script>
+    <script src="/static/app.js?v=4.1"></script>
 </body>
 </html>

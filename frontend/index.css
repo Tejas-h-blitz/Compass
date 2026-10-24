@@ -1984,3 +1984,110 @@ input:focus-visible,
     font-weight: 500;
     cursor: pointer;
 }
+
+.advanced-search {
+    position: relative;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.advanced-search summary,
+.search-trace summary,
+.result-why-more summary {
+    cursor: pointer;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+}
+
+.advanced-search label {
+    display: block;
+    margin: 6px 0;
+}
+
+.advanced-search select {
+    min-width: 170px;
+    padding: 7px 9px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    background: var(--bg-panel);
+}
+
+.search-plan-panel {
+    display: grid;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.search-plan-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.search-plan-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.search-plan-chip button {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.search-warnings {
+    color: #fbbf24;
+    font-size: 12px;
+}
+
+.search-trace {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.search-trace ol,
+.result-why-more ul {
+    margin: 5px 0 4px;
+    padding-left: 20px;
+    line-height: 1.6;
+}
+
+.search-trace li strong {
+    color: var(--text-secondary);
+}
+
+.result-why {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.result-why-more {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.reranked-label {
+    color: #c4b5fd;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+}
+
+.search-plan-panel button:focus-visible,
+.search-plan-panel summary:focus-visible,
+.advanced-search :focus-visible,
+.result-why-more summary:focus-visible {
+    outline: 2px solid #87b4ff;
+    outline-offset: 2px;
+}

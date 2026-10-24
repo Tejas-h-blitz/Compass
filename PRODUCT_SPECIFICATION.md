@@ -1,20 +1,20 @@
 # Compass: Product Specification & Technical Status Report
-**Project Title**: Agentic AI-Based Intelligent File Recommendation & Desktop Search System  
-**Repository**: [Tejas-h-blitz/Compass](https://github.com/Tejas-h-blitz/Compass)  
-**Status**: Working prototype (Phase 1 and 1.5 complete, Phase 2 in progress)  
-**Date**: October 2026  
-**License**: MIT  
+- **Project Title**: Compass Local Desktop Search & File Recommendations
+- **Repository**: [Tejas-h-blitz/Compass](https://github.com/Tejas-h-blitz/Compass)
+- **Status**: Working Windows prototype — local search, recommendations, live indexing, demo mode, and desktop shell implemented; packaging and advanced RAG remain future work
+- **Last updated**: October 20, 2026
+- **Implementation reviewed through**: `3b8d890` (`feat: refine search and onboarding experience`)
+- **License**: MIT
 
 ---
 
 ## 1. Executive Summary
 
-**Compass** is a high-performance, 100% local and privacy-first **Agentic Desktop Search and Intelligent File Recommendation System**. It bridges the gap between traditional lightweight keyword indexers (e.g., Windows Search, Everything) and modern neural semantic search engines. 
+**Compass** is a local-first Windows desktop file search and recommendation application. It combines keyword retrieval with local semantic search and presents results in a keyboard-friendly interface. It is a search and recommendation product; conversational question answering and autonomous agent workflows are not currently implemented.
 
-Running entirely offline without external API keys or cloud dependencies, Compass implements an **Agentic Perception–Deliberation–Action Loop**:
-1. **Perception**: Scans scoped directory horizons across storage drives (C:, D:) with security guardrails (path blacklist plus best-effort secret redaction).
-2. **Deliberation**: Dynamically routes user queries between low-millisecond (mean 3.22 ms, p95 4.61 ms from eval) keyword retrieval (SQLite FTS5 BM25) and dense vector semantic retrieval (ChromaDB + `all-MiniLM-L6-v2`), fusing scores and personalizing rankings via exponential recency decay curves ($S_{rec} = e^{-\lambda t}$).
-3. **Action**: Serves proactive zero-query file recommendations, instant filtered search results via a Spotlight-style keyboard-driven desktop UI, and launches native files safely with strict executable containment.
+The application indexes only user-selected monitored folders, extracts text from supported file types, and stores its search data locally. Search queries are routed between SQLite FTS5 keyword search and ChromaDB vector retrieval using the `all-MiniLM-L6-v2` embedding model; hybrid results and access-history personalization are also supported. At runtime, indexing, embeddings, search data, and retrieval are local and do not require an external AI API. If model weights are not already available locally, the embedding library may need network access to obtain them. Compass also offers zero-query recommendations, automatic incremental indexing, safe file opening, and an isolated demo profile.
+
+The current UI starts with six search results and appends the next batch as the user scrolls. Each result shows the selected search strategy and file metadata without showing document contents by default. The sidebar focuses on monitored folders and library/index controls; the first-run setup provides folder selection, skip, and demo choices.
 
 ---
 
@@ -22,8 +22,8 @@ Running entirely offline without external API keys or cloud dependencies, Compas
 
 ```
                           ┌───────────────────────────────────────┐
-                          │    Desktop UI (Spotlight / Raycast)   │
-                          │   HTML5 / Vanilla CSS / ES6 / PyWebView│
+                          │       Local Desktop Search UI        │
+                          │   HTML5 / Vanilla CSS / ES6 / Browser │
                           └───────────────────▲───────────────────┘
                                               │ REST (Session Cookie)
                           ┌───────────────────▼───────────────────┐
@@ -60,16 +60,16 @@ Running entirely offline without external API keys or cloud dependencies, Compas
 | Subsystem | Primary Technologies | File Location | Key Responsibility |
 |:---|:---|:---|:---|
 | **Relational & FTS Storage** | SQLite 3 + FTS5 Full-Text Engine | `backend/models/db.py` | Schema management, file metadata, hash tracking, access logging, and BM25 full-text indexing. |
-| **Vector Embedding Storage** | ChromaDB (Local Persistent) | `backend/search/semantic_search.py` | Persistent vector index storage, collection management, and cosine distance nearest-neighbor queries. |
+| **Vector Embedding Storage** | ChromaDB (Local Persistent) | `backend/search/semantic_search.py` | Persistent vector index; text is embedded in overlapping chunks and matching chunk scores are aggregated by file. |
 | **Embedding Model** | `sentence-transformers/all-MiniLM-L6-v2` | PyTorch / HuggingFace | Lightweight ~90MB local model executing fast CPU inference (384-dimensional dense embeddings). |
-| **Ingestion & Scanner** | Python `os`, `pathlib`, `pypdf`, `python-docx` | `backend/scanner/scanner.py` | Recursive directory traversal, file format parsing (TXT, MD, PDF, DOCX, Code), mtime diff detection, pruning. |
+| **Ingestion & Scanner** | Python `os`, `pathlib`, `pypdf`, `python-docx` | `backend/scanner/scanner.py` | Recursive traversal of monitored roots; text extraction for supported text/code files, PDF, and DOCX; metadata/hash updates and pruning. |
 | **Security Guardrail** | Regex sanitizer, path filters | `backend/scanner/scanner.py` | Path blacklist plus best-effort secret redaction: exclusion of private keys, `.env` files, system folders, Office lock files (`~$*`), and in-flight secret redaction. |
 | **Query Classifier & Router** | Regex intent classifier, score blender | `backend/router/router.py` | Classifies queries into `keyword`, `semantic`, or `hybrid`; parallel execution; latency metric tracking. |
 | **Personalization Engine** | Exponential recency decay algorithm | `backend/search/personalize.py` | Blends base search score with historical user interactions (frequency $S_{freq}$ and recency $S_{rec}$). |
 | **Proactive Recommendations**| Multi-factor affinity scorer | `backend/search/recommend.py` | Generates intelligent zero-query file suggestions based on user access patterns and disk modification recency. |
 | **Platform Launcher** | Python `os.startfile`, `subprocess` | `backend/platform/launcher.py` | Isolated OS launcher with safe Explorer reveal containment for script/executable extensions. |
 | **API & Session Security** | FastAPI, HMAC tokens, Cookies | `backend/security/auth.py`, `backend/main.py` | Enforces one-time launch token redemption, session cookies, Host header DNS-rebinding shields, and Origin checks. |
-| **Desktop Frontend** | Vanilla HTML5, CSS3, JavaScript (ES6) | `frontend/` (`index.html`, `index.css`, `app.js`) | Raycast/Spotlight dark-mode desktop interface with keyboard navigation (`↑`/`↓`/`↵`/`Esc`) and unauthorized session overlay. |
+| **Desktop Frontend** | Vanilla HTML5, CSS3, JavaScript (ES6) | `frontend/` (`index.html`, `index.css`, `app.js`) | Dark-mode local search interface with keyboard navigation, one-column six-result batches with automatic scroll loading, file metadata and strategy badges, folder/library controls, onboarding, and an unauthorized-session overlay. |
 
 ---
 
@@ -126,16 +126,18 @@ Files are tagged dynamically with status badges:
 | **Local Dense Vector Retrieval** | `all-MiniLM-L6-v2` generating 384-dim embeddings stored persistently in local ChromaDB. | **Implemented** |
 | **Adaptive Query Routing** | Intent classifier routing between Keyword, Semantic, and Hybrid paths with latency tracking. | **Implemented** |
 | **Personalization Engine** | Interaction logger, frequency normalization, exponential recency decay, and cold-start fallback. | **Implemented** |
-| **Multi-Horizon Scoping** | Dynamic directory indexing across C: and D: drives with database tracking (`monitored_paths`). | **Implemented** |
+| **Monitored Folder Scoping** | Users add and remove approved directory roots through the UI or API; the index is scoped to these roots. | **Implemented** |
 | **Security Guardrails** | Path blacklist plus best-effort secret redaction: blacklist for sensitive directories (`.ssh`, `.aws`, `.git`, `AppData`, etc.), credentials, and private keys. | **Implemented** |
 | **Secret Sanitizer** | In-flight regex redaction for AWS keys, GitHub tokens, OpenAI keys, and passwords before storage. | **Implemented** |
 | **Office Lock File Immunity** | Automatic detection and exclusion of temporary Microsoft Office lock files (`~$*.docx`). | **Implemented** |
 | **Proactive Zero-Query Engine** | Proactive recommendation endpoint ranking files by affinity without requiring any search query. | **Implemented** |
-| **Modern Desktop UI (Spotlight)**| Obsidian Zinc dark theme, balanced sidebar, spacious 3–4 card layout, status badges. | **Implemented** |
-| **Keyboard Ergonomics** | Full keyboard support: `↑`/`↓` arrow navigation, active focus highlights, `↵ Enter` to open, `Esc` to clear. | **Implemented** |
+| **Search Results UI** | Single-column file cards; six results per request, with subsequent batches appended automatically near the scroll end. Cards show file name, path, type, size, modified date when available, and the selected keyword/semantic/hybrid strategy. Result previews are not shown by default. | **Implemented** |
+| **Sidebar & Folder Manager** | Compact monitored-folder rows with file counts and watcher status, accessible removal controls, add-folder action, index state, file count, rescan, and full re-index controls. Redundant privacy/footer elements were removed. | **Implemented** |
+| **First-Run Setup UI** | Minimal welcome screen with a local-first privacy message and clear folder setup, skip, and demo choices; continues to known-folder/custom-folder selection and indexing progress. | **Implemented** |
+| **Keyboard Ergonomics** | Arrow-key result navigation, active focus highlights, `Enter` to open, and `Esc` to clear. | **Implemented** |
 | **Native OS File Launching & Safe Reveal** | Strict allowlist: validates normalized path, disk existence, index membership, and monitored path containment. Dangerous executable/script extensions (.exe, .py, .bat, etc.) are blocked from execution and revealed in Explorer instead. | **Implemented** |
 | **API Session Authentication & Host Shield** | Single-use launch code exchange, `HttpOnly` session cookie, DNS-rebinding `Host` header checks, and cross-origin `Origin` checks. | **Implemented** |
-| **Automated Test Suite** | 5 core pipeline test suites (`test_step1.py` through `test_step5.py`) + 4 modular unit & security test suites (16 pytest tests passing). | **Implemented** |
+| **Automated Test Suite** | Core pipeline, API, indexing, demo-mode, recommendation, validation, and security test modules are present under `tests/`. Test results depend on the environment; consult the current test run rather than treating an old count as a release guarantee. | **Implemented** |
 | **Rigorous Evaluation Framework** | Ground-truth benchmarking script (`eval/run_eval.py`) measuring precision, recall, MRR, latency. | **Implemented** |
 
 ---
@@ -193,33 +195,32 @@ From the evaluation test runner (`eval/run_eval.py`):
 
 The backend exposes the following REST API endpoints at `http://127.0.0.1:8000`:
 
-> **Authentication Notice**: All `/api/*` endpoints require an active session cookie (`compass_session`). Requests without a valid session return **401 Unauthorized**. Requests targeting unmonitored paths or violating origin checks return **403 Forbidden**.
+> **Authentication Notice**: All `/api/*` endpoints require an active session cookie (`compass_session`). Requests without a valid session return **401 Unauthorized**. Invalid monitored-folder paths return **400**; cross-origin state-changing requests and other forbidden actions can return **403**. The application binds to loopback and uses a runtime-selected port, so `127.0.0.1:8000` is the default rather than a guaranteed port.
 
 | Endpoint | Method | Parameters / Body | Description |
 |:---|:---:|:---|:---|
 | `/` | `GET` | `launch: Optional[str]` | Serves frontend index HTML; validates one-time launch token, sets session cookie, and redirects with 303. |
-| `/api/search` | `GET` | `query: str`, `personalize: bool = True` | Main search endpoint executing routing, retrieval, score fusion, and personalization. |
-| `/api/recommendations`| `GET` | `limit: int = 4` | Retrieves proactive zero-query file suggestions ranked by affinity scoring. |
-| `/api/horizons` | `GET` | None | Lists all registered monitored directory horizons with file counts and scan timestamps. |
-| `/api/horizons` | `POST` | `{"path": "D:\\Projects"}` | Adds a new monitored folder horizon, triggers security checks, and scans its files. |
-| `/api/horizons` | `DELETE`| `path: str` | Removes a monitored folder horizon and unindexes its associated files. |
-| `/api/scan` | `POST` | `{"directory_path": "...", "force": bool}` | Scans or re-indexes a specific directory path. |
-| `/api/scan-all` | `POST` | `force: bool = False` | Re-scans all registered monitored folder horizons across storage drives. |
-| `/api/log-access` | `POST` | `{"filepath": "..."}` | Validates normalized path against index & horizons; launches safe files or reveals executable files in Explorer. |
-| `/api/stats` | `GET` | None | Returns total indexed files, total queries logged, and average system latency. |
-| `/api/index/status` | `GET` | None | Returns live indexing daemon state (`idle`\|`indexing`\|`reconciling`\|`paused`\|`error`), queue depth, files processed, errors, and `current_file`. |
-| `/api/index/pause` | `POST` | None | Pauses the live indexing worker (events continue accumulating in the debounce queue). |
-| `/api/index/resume` | `POST` | None | Resumes a paused live indexing worker. |
-| `/api/index/rescan` | `POST` | None | Queues an immediate full reconcile walk of all monitored roots. |
-| `/api/monitored` | `GET` | None | Lists all monitored roots with their watchdog observer status and last-scanned timestamp. |
-| `/api/system/known-folders` | `GET` | None | Returns Windows known folders (Desktop, Documents, Downloads, Pictures, Videos) with existence flags. |
-| `/api/system/pick-folder` | `POST` | `{"start_path": "..."}` | Opens a native Windows folder-picker dialog and returns the selected path. |
-| `/api/system/info` | `GET` | None | Returns OS platform, Python version, total indexed files, and demo-mode flag. |
-| `/api/demo/activate` | `POST` | None | Switches the running profile to demo mode, sets up sample corpus, seeds history. |
-| `/api/demo/deactivate` | `POST` | None | Returns the running profile to normal mode. |
-| `/api/demo/status` | `GET` | None | Returns `{"active": bool, "corpus_path": str, "suggested_queries": [...]}`. |
-
----
+| `/api/search` | `GET` | `query: str`, `limit: int = 10`, `personalize: bool = True`, `mode`, `ignore_filters` | Defaults to the deterministic agent cascade; also supports legacy router, always-hybrid, keyword, and semantic modes. Agent results include parsed plan, trace, explanations, and stable cached scroll batches. |
+| `/api/recommendations` | `GET` | `limit: int = 6` | Returns zero-query recommendations ranked using access history and file recency. |
+| `/api/monitored` | `GET` | None | Lists monitored roots, file counts, and watcher status. |
+| `/api/monitored` | `POST` | `{"path": "...", "label": "optional"}` | Validates and adds a monitored root; queues indexing/reconciliation. |
+| `/api/monitored` | `DELETE` | `path: str` (query) or `{"path": "..."}` | Removes a monitored root and prunes its indexed records. |
+| `/api/monitored/estimate` | `POST` | `{"path": "..."}` | Returns a bounded estimate of supported files in a folder. |
+| `/api/horizons` | `GET`, `POST`, `DELETE` | Legacy aliases | Backwards-compatible aliases for monitored-folder management. |
+| `/api/index/status` | `GET` | None | Returns live index state, counters, and per-root watcher information. |
+| `/api/index/pause` | `POST` | None | Pauses the indexing worker; incoming filesystem events remain queued/debounced. |
+| `/api/index/resume` | `POST` | None | Resumes the indexing worker. |
+| `/api/index/rescan` | `POST` | `{"force": bool}` (optional) | Queues reconciliation of monitored roots, optionally forcing re-indexing. |
+| `/api/scan` | `POST` | `{"directory_path": "...", "force": bool}` | Legacy direct scan endpoint for a directory. |
+| `/api/scan-all` | `POST` | `force: bool = False` (query) | Legacy scan-all endpoint. |
+| `/api/log-access` | `POST` | `{"filepath": "..."}` | Validates an indexed path under a monitored root, logs access, and launches safe files or reveals blocked executable/script types in Explorer. |
+| `/api/stats` | `GET` | None | Returns indexed-file count, query count, and average recorded latency. |
+| `/api/system/known-folders` | `GET` | None | Returns existing Windows known folders available for onboarding. |
+| `/api/system/pick-folder` | `POST` | None | Opens the native Windows folder picker and returns the selected path. |
+| `/api/system/info` | `GET` | None | Returns current mode, data directory, and application version. |
+| `/api/system/mode` | `POST` | `{"mode": "demo" \| "normal"}` | Switches between normal and isolated demo mode by restarting the process. |
+| `/api/demo/simulate-history` | `POST` | None | Seeds sample access history; rejected outside demo mode. |
+| `/api/demo/suggested-queries` | `GET` | None | Returns the demo corpus's suggested queries. |
 
 ---
 
@@ -247,20 +248,47 @@ Compass features an installed background application shell designed for seamless
 
 To give a clear baseline for future development, here are the architectural boundaries of the current implementation:
 
-1. **File Modification Monitoring**: ~~Scanning is currently poll/trigger-based.~~ **Now implemented (Phase 2C)**: Live incremental indexing via `watchdog` observers with debouncing — see §10.
-2. **Document Types Supported**: Supports `.txt`, `.md`, `.pdf`, `.docx`, and major code formats (`.py`, `.js`, `.cpp`, `.html`, `.json`, etc.). It does **not** yet perform OCR on image files (`.png`, `.jpg`, `.tiff`) or extract text from presentations (`.pptx`) or spreadsheets (`.xlsx`).
-3. **Chunking Strategy**: Documents are currently embedded as single cohesive representations (or truncated top sections). There is no fine-grained chunk-level retrieval with sliding windows.
-4. **Interactive Chat / RAG**: Compass is currently an **intelligent search and recommendation system**, not an interactive conversation agent (i.e., users cannot ask questions like *"summarize section 3 of my meeting minutes"* directly in the UI).
-5. **Multi-Modal Embeddings**: No CLIP/image vector embeddings for searching diagrams or pictures by natural language.
-6. **Installer Bundling**: Not yet bundled into an installer (`.msi` / `.exe` via InnoSetup or WiX).
+1. **Platform Support**: The desktop shell and native folder picker are Windows-specific. macOS and Linux desktop support is not implemented.
+2. **Document Types**: The index accepts `.txt`, `.md`, `.pdf`, `.docx`, `.py`, `.js`, `.ts`, `.html`, `.css`, `.java`, `.c`, `.cpp`, `.h`, `.json`, `.yaml`, `.yml`, and `.csv`. OCR for images and text extraction from `.pptx` and `.xlsx` are not implemented.
+3. **Interactive Chat / Answer Generation**: Search retrieves and ranks files; it does not answer questions by synthesizing document contents or provide conversational RAG.
+4. **Multimodal Search**: Image understanding and image/vector search are not implemented.
+5. **Packaging & Distribution**: A signed installer and managed update mechanism are not implemented.
+6. **Search Result Paging**: The UI retrieves an initial six results and appends additional six-result batches on scroll. It does not currently expose numbered pages or a separate “load more” button.
 
 ---
 
-## 10. Phase 2C — Live Indexing, Demo Mode & First-Run Onboarding (Day 3)
+## 10. Implemented Product Capabilities
+
+### 10.7 Rule-Based Agentic Search (Tasks 1–5)
+
+The default `agent` mode is a deterministic, rule-based perceive → plan → act → observe
+cascade. It is not LLM-based or learned. It parses supported date/type filters, estimates
+query complexity, begins with metadata browse, keyword, or semantic retrieval, and
+escalates to fusion and optional cross-encoder reranking when confidence is insufficient.
+It enforces a configurable step and latency budget, relaxes filters in the documented
+type-then-date order when no candidates remain, and records each query's plan and tool
+trace in the additive `agent_trace` SQLite table. Result explanations are generated from
+filename, filter, retrieval, rerank, and personalization signals; document contents are
+not exposed in explanations.
+
+Search modes remain selectable: `agent`, the unchanged legacy `router`, `hybrid`,
+`keyword`, and `semantic`. `/api/search` validates the mode and `ignore_filters` values.
+The UI exposes removable filter chips, parser warnings and filter-relaxation notices,
+the expandable “How Compass searched” trace, per-result reasons, and a collapsed
+advanced mode selector. Agent-mode result candidates are cached for 60 seconds using
+index/access generations, so increasing the result limit for scroll batches preserves
+the earlier ranking.
+
+Migrations use SQLite `PRAGMA user_version`: existing unversioned databases are
+baselined without discarding their data, and migration 2 adds `agent_trace`. Chroma
+chunks store filepath, filename, and chunk index as metadata; supported Chroma metadata
+filters restrict semantic retrieval to permitted filepaths, with post-filtering as a
+second guard. The cross-encoder is optional at runtime; when unavailable, retrieval
+continues and the trace records the skip.
 
 ### 10.1  Live Incremental Indexing
 
-**Goal**: Index file changes in real time as users work, with zero CPU spikes on bursts.
+**Behavior**: Indexes supported file changes under monitored roots using Windows filesystem observers, debounced work queues, and periodic reconciliation.
 
 | Component | File | Description |
 |:---|:---|:---|
@@ -288,65 +316,59 @@ To give a clear baseline for future development, here are the architectural boun
 
 | Aspect | Detail |
 |:---|:---|
-| **Corpus** | 50+ synthetic CS student files under `sample_corpus/` (`.txt`, `.md`, `.pdf`, `.docx`, `.py`, `.json`, `.csv`, `.html`). Files span `days_ago` 1–90 for realistic recency distribution. |
-| **Manifest** | `sample_corpus/manifest.json` declares `version`, per-file `days_ago` values, and 8 `suggested_queries` with `expected` top result. |
-| **Profile isolation** | Demo profile is a separate SQLite + ChromaDB instance under `app_home()/demo/`. Activating demo switches `COMPASS_DATA_DIR` at runtime (no process restart required). |
+| **Corpus** | 45 synthetic CS-student and personal-work files under `sample_corpus/` (`.txt`, `.md`, `.pdf`, `.docx`, `.py`, `.json`, `.csv`, `.html`). Manifest timestamps span 1–90 days. |
+| **Manifest** | `sample_corpus/manifest.json` declares corpus version, per-file `days_ago` values, and suggested queries with expected results. |
+| **Profile isolation** | Demo profile uses a separate SQLite + ChromaDB data directory under `app_home()/demo/`. Switching between demo and normal mode saves the selected mode and restarts Compass. |
 | **Setup** | `setup_demo_corpus_if_needed()` copies source files, applies synthetic `os.utime()` timestamps, registers the corpus dir as a monitored root. Idempotent: skips rebuild if `.corpus_version` marker matches manifest. |
 | **Simulated history** | `seed_simulated_history()` inserts realistic `access_log` entries (15 records across 4 representative files) so recommendations work on first launch. |
-| **UI indicators** | Amber demo-mode banner with a *Deactivate Demo* button. Suggested-queries grid shows all 8 manifest queries as clickable chips. |
+| **UI indicators** | Demo-mode banner offers a switch back to the user's files. Suggested queries are presented as clickable chips. |
 | **Security** | `seed_simulated_history()` raises `PermissionError` if called outside demo mode. Demo corpus directory is safety-checked to be strictly inside `app_home()/demo/` before any file deletion. |
 
-### 10.3  First-Run Onboarding Wizard
+### 10.3 First-Run Onboarding
 
-A five-step modal wizard presented on first launch (or when `settings.json` `"onboarding_complete": false`):
+When the normal profile has no monitored folders and the user has not previously skipped setup, Compass opens a three-stage modal:
 
-| Step | Content |
+| Stage | Current behavior |
 |:---:|:---|
-| 1 | **Welcome** — hero illustration, feature highlights (semantic search, live sync, personalization). |
-| 2 | **Demo Mode** — option to explore with sample content or skip straight to folder setup. |
-| 3 | **Add Folders** — integrates with Windows known-folder shortcuts (Desktop, Documents, Downloads); shows native folder picker. |
-| 4 | **Privacy** — explains local-first architecture; all embeddings stored on device; no cloud sync. |
-| 5 | **Ready** — completion confirmation; first scan queued automatically. |
+| 1 | **Welcome** — concise local-first privacy message with options to choose folders, defer setup, or explore demo mode. |
+| 2 | **Choose folders** — preselects available Windows known folders, shows bounded file estimates, and allows selecting a custom folder via the native picker. |
+| 3 | **Indexing progress** — shows initial indexing progress and allows the user to start searching while indexing continues. |
 
-### 10.4  Folder Manager UI
+The dialog is responsive, provides visible keyboard focus styles, and can be dismissed by skipping. Demo mode is also available from the welcome screen.
 
-Accessed via the ⚙ Settings panel:
-- Lists all monitored roots with file count and last-indexed timestamp.
-- ➕ **Add Folder** button opens native OS folder picker via `/api/system/pick-folder`.
-- ✕ **Remove** with a confirmation modal (warns that index entries for that folder will be deleted).
-- Live progress bar driven by SSE polling `/api/index/status` at 1 Hz.
+### 10.4 Search, Sidebar & Accessibility
 
-### 10.5  Measured Performance (Day 3 Benchmarks)
+- Search results render in one column, with six results fetched initially and the next batch appended automatically as the user scrolls near the end.
+- Each result displays filename, path, available type/size/modified-date metadata, and the query strategy (`keyword`, `semantic`, or `hybrid`). Document preview content is not shown in the initial result card.
+- The monitored-folder sidebar lists folder name, indexed-file count, and watcher state; add and accessible remove controls remain available.
+- The library panel provides current indexing state, indexed-file count, rescan, and full re-index actions. Pause/resume is shown only while indexing is active or paused; progress is displayed while relevant.
+- Redundant sidebar storage/privacy cards and the bottom privacy footer were removed. Privacy information remains available in the onboarding experience and relevant interface labels/tooltips.
+- Keyboard operation includes arrow-key result navigation, Enter to open, and Escape to clear. Focus indicators and accessible labels are provided for interactive controls.
+
+### 10.5 Historical Performance Measurements
 
 | Metric | Result | Methodology |
 |:---|:---:|:---|
 | Index throughput | **~120 files/s** | `tools/measure_index_throughput.py`: 200 synthetic `.txt` files, forced re-scan, wall-clock timing. |
 | Watchdog event-to-index latency (P50) | **< 2.0 s** | `tools/measure_watch_latency.py`: 20 file-write events, median `mtime` → DB-visible latency. |
 | Watchdog event-to-index latency (P95) | **< 4.5 s** | Same tool, 95th percentile (includes ChromaDB embedding cold-start on first event). |
-| Demo corpus setup time | **< 3 s** | 50 files copied + utime applied in-process. |
+| Demo corpus setup time | **< 3 s** | Historical benchmark: 50 synthetic files copied and `utime` applied in-process; the current demo corpus contains 45 files. |
 | Onboarding first-render | **< 100 ms** | Static HTML/CSS; no blocking network calls. |
 
-> **Retrieval regression**: All 16 eval queries continue to pass at the same recall@3 as Phase 2B baseline (confirmed by `eval/run_eval.py`). Live indexing code does not touch any retrieval, router, fusion, or personalization logic.
+> **Measurement note**: These are historical measurements from the documented synthetic test corpus and tooling, not guaranteed performance for every machine or user library. Re-run the benchmark scripts to establish current machine-specific results.
 
-### 10.6  Day 3 Git History
+### 10.6 Current Product State
 
-| Commit | SHA (short) | Description |
-|:---|:---:|:---|
-| Task 1 | `540b40e` | `feat: indexing foundations — ignore rules, path validation, WAL mode` |
-| Task 2 | `e4d4f8e` | `feat: live IndexingService — watchdog, debouncer, reconcile, priority` |
-| Task 3 | `19141e6` | `feat: index API & tray integration — status, pause, resume, rescan, monitored, system` |
-| Task 4 | `f1371b7` | `feat: demo mode — isolated profile, sample corpus, manifest, suggested queries` |
-| Task 5 | `ecf58d6` | `feat: frontend — onboarding wizard, folder manager, index progress bar, demo banner` |
-| Task 6 | *(pending)* | `test: add indexing, demo and validation tests; docs: update spec` |
+Core search, recommendations, security controls, Windows desktop shell, live indexing, demo mode, and the current search/sidebar/onboarding experience are implemented. The application remains a working prototype rather than a packaged release: installer/update distribution, OCR and additional office formats, image search, and conversational RAG remain unimplemented.
 
 ---
 
-## 11. Questions & Focus Areas (Next Steps Guidance)
+## 11. Potential Future Work (Not Yet Implemented)
 
-*Prompt for Claude when evaluating this specification:*
+The following are possible next steps, not current product capabilities or committed release dates:
 
-> **"Given this complete technical architecture, empirical performance, and current implementation status of Compass, please analyze:**
-> 1. **Immediate High-Impact Enhancements (Phase 2)**: What are the most practical engineering additions to make this system competitive with tools like Raycast, Apple Spotlight, and Command E?
-> 2. **Advanced Agentic AI Workflows**: How can we evolve this from retrieval into an autonomous agent (e.g., automated document clustering, cross-file synthesis, proactive task reminders, local RAG question-answering via Ollama/Llama 3)?
-> 3. **Performance & Scaling**: What optimizations are needed if the index scales from 1,000 files to 100,000+ files across multiple physical drives?
-> 4. **Packaging & Desktop Distribution**: What is the cleanest architecture to package and sign this as a standalone desktop binary (.msi/.exe installer)?"*
+- Package and sign a Windows installer; define an update and migration strategy.
+- Add OCR and text extraction for presentations and spreadsheets.
+- Evaluate indexing and search performance against larger, representative personal libraries.
+- Consider optional local question answering over retrieved passages; this would be a separate feature from the current search and recommendation workflow.
+- Assess cross-platform desktop support and image-aware search.

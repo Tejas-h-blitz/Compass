@@ -39,6 +39,12 @@ const routerFeedbackPanel = document.getElementById("router-feedback-panel");
 const resultsCountText = document.getElementById("results-count-text");
 const routerStrategyBadge = document.getElementById("router-strategy-badge");
 const routerLatencyValue = document.getElementById("router-latency-value");
+const searchModeSelect = document.getElementById("search-mode-select");
+const searchPlanPanel = document.getElementById("search-plan-panel");
+const searchPlanChips = document.getElementById("search-plan-chips");
+const searchWarnings = document.getElementById("search-warnings");
+const searchTrace = document.getElementById("search-trace");
+const searchTraceSteps = document.getElementById("search-trace-steps");
 const resultsList = document.getElementById("results-list");
 
 // First-Run Onboarding Wizard Elements
@@ -83,6 +89,8 @@ let activeSearchStrategy = "";
 let isLoadingMoreResults = false;
 let hasMoreSearchResults = false;
 let previousResultsScrollTop = 0;
+let activeSearchMode = "agent";
+let ignoredSearchFilters = [];
 
 // --- 1. Security & Auth Guard ---
 
@@ -206,6 +214,12 @@ function createResultRow(result, index, strategy = "") {
         strategyBadge.textContent = strategy;
         metadata.appendChild(strategyBadge);
     }
+    if (result.reranked) {
+        const reranked = document.createElement("span");
+        reranked.className = "reranked-label";
+        reranked.textContent = "RERANKED";
+        metadata.appendChild(reranked);
+    }
     if (Number.isFinite(result.file_size)) {
         const size = document.createElement("span");
         size.className = "file-size";
@@ -234,6 +248,27 @@ function createResultRow(result, index, strategy = "") {
     path.textContent = result.filepath || "";
     path.title = path.textContent;
     info.appendChild(path);
+
+    if (Array.isArray(result.why) && result.why.length) {
+        const why = document.createElement("div");
+        why.className = "result-why";
+        why.textContent = result.why[0];
+        if (result.why.length > 1) {
+            const more = document.createElement("details");
+            more.className = "result-why-more";
+            const summary = document.createElement("summary");
+            summary.textContent = "Why this result";
+            const reasons = document.createElement("ul");
+            result.why.slice(1).forEach(reason => {
+                const item = document.createElement("li");
+                item.textContent = reason;
+                reasons.appendChild(item);
+            });
+            more.append(summary, reasons);
+            info.appendChild(more);
+        }
+        info.appendChild(why);
+    }
 
     row.appendChild(info);
     row.addEventListener("click", () => {
@@ -820,6 +855,60 @@ async function startWizardIndexing() {
 
 // --- 7. Search Execution & Ranking Feedback ---
 
+function renderSearchPlan(data) {
+    if (!searchPlanPanel) return;
+    searchPlanChips.replaceChildren();
+    searchTraceSteps.replaceChildren();
+    const plan = data.plan || {};
+    const filters = plan.filters || {};
+    const interpretations = plan.interpretations || [];
+    const chips = interpretations.map(text => ({
+        text,
+        key: text.startsWith("File type:") ? "type" : "date"
+    })).filter(chip => !ignoredSearchFilters.includes(chip.key));
+
+    chips.forEach(chip => {
+        const wrapper = document.createElement("span");
+        wrapper.className = "search-plan-chip";
+        const label = document.createElement("span");
+        label.textContent = chip.text;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", `Remove ${chip.text} filter`);
+        remove.addEventListener("click", () => {
+            ignoredSearchFilters = [...new Set([...ignoredSearchFilters, chip.key])];
+            executeSearch();
+        });
+        wrapper.append(label, remove);
+        searchPlanChips.appendChild(wrapper);
+    });
+
+    const notices = [...(plan.warnings || [])];
+    if (data.relaxed_notice) notices.push(data.relaxed_notice);
+    searchWarnings.textContent = notices.join(" ");
+    searchWarnings.classList.toggle("hidden", notices.length === 0);
+    searchPlanPanel.classList.toggle(
+        "hidden",
+        !chips.length && !notices.length && !(data.trace || []).length
+    );
+
+    (data.trace || []).forEach(step => {
+        const item = document.createElement("li");
+        const title = document.createElement("strong");
+        title.textContent = `${step.tool}: ${step.decision}`;
+        const detail = document.createElement("span");
+        detail.textContent = ` — ${step.reason} (${Number(step.elapsed_ms || 0).toFixed(1)} ms, ${step.n_results || 0} results)`;
+        item.append(title, detail);
+        searchTraceSteps.appendChild(item);
+    });
+    if (data.trace?.length) {
+        const total = document.createElement("li");
+        total.textContent = `Total: ${Number(data.latency_ms || 0).toFixed(1)} ms`;
+        searchTraceSteps.appendChild(total);
+    }
+}
+
 async function executeSearch() {
     const requestId = ++searchRequestId;
     const query = searchInput.value.trim();
@@ -832,6 +921,7 @@ async function executeSearch() {
         searchInput.setAttribute("aria-expanded", "false");
         searchInput.removeAttribute("aria-activedescendant");
         routerFeedbackPanel.classList.add("hidden");
+        searchPlanPanel?.classList.add("hidden");
         if (currentAppMode === "demo" && demoTryThesePanel) {
             demoTryThesePanel.classList.remove("hidden");
         }
@@ -843,13 +933,21 @@ async function executeSearch() {
     if (emptyFoldersCta) emptyFoldersCta.classList.add("hidden");
 
     try {
-        const response = await fetch(`/api/search?query=${encodeURIComponent(query)}&limit=${SEARCH_RESULT_PAGE_SIZE}`);
+        const params = new URLSearchParams({
+            query,
+            limit: String(SEARCH_RESULT_PAGE_SIZE),
+            mode: activeSearchMode
+        });
+        if (ignoredSearchFilters.length) params.set("ignore_filters", ignoredSearchFilters.join(","));
+        const response = await fetch(`/api/search?${params.toString()}`);
         if (requestId !== searchRequestId || searchInput.value.trim() !== query) return;
         if (!checkAuthResponse(response)) return;
         if (!response.ok) {
-            throw new Error(`Search failed (${response.status}). Please try again.`);
+            const failure = await response.json().catch(() => ({}));
+            throw new Error(failure.detail || `Search failed (${response.status}). Please try again.`);
         }
         const data = await response.json();
+        renderSearchPlan(data);
         const results = data.results || [];
         hasMoreSearchResults = results.length === SEARCH_RESULT_PAGE_SIZE;
 
@@ -890,7 +988,10 @@ async function executeSearch() {
         selectedRowIndex = -1;
         hasMoreSearchResults = false;
         searchInput.setAttribute("aria-expanded", "false");
-        renderEmptyState("Search couldn't be completed", "Check that Compass is running, then try again.");
+        renderEmptyState(
+            "Search couldn't be completed",
+            e.message || "Check that Compass is running, then try again."
+        );
     }
 }
 
@@ -961,12 +1062,19 @@ async function loadMoreSearchResults() {
     isLoadingMoreResults = true;
 
     try {
-        const response = await fetch(`/api/search?query=${encodeURIComponent(activeSearchQuery)}&limit=${nextLimit}`);
+        const params = new URLSearchParams({
+            query: activeSearchQuery,
+            limit: String(nextLimit),
+            mode: activeSearchMode
+        });
+        if (ignoredSearchFilters.length) params.set("ignore_filters", ignoredSearchFilters.join(","));
+        const response = await fetch(`/api/search?${params.toString()}`);
         if (requestId !== searchRequestId || searchInput.value.trim() !== activeSearchQuery) return;
         if (!checkAuthResponse(response)) return;
         if (!response.ok) throw new Error(`Search failed (${response.status}).`);
 
         const data = await response.json();
+        renderSearchPlan(data);
         const results = data.results || [];
         hasMoreSearchResults = results.length === nextLimit;
         results.slice(previousCount).forEach((result, index) => {
@@ -1084,8 +1192,17 @@ window.addEventListener("keydown", (e) => {
 // --- 10. Initialization & Listeners ---
 
 let searchDebounceTimer;
+if (searchModeSelect) {
+    searchModeSelect.value = activeSearchMode;
+    searchModeSelect.addEventListener("change", () => {
+        activeSearchMode = searchModeSelect.value;
+        ignoredSearchFilters = [];
+        executeSearch();
+    });
+}
 searchInput.addEventListener("input", () => {
     searchRequestId++;
+    ignoredSearchFilters = [];
     hasMoreSearchResults = false;
     isLoadingMoreResults = false;
     clearTimeout(searchDebounceTimer);
