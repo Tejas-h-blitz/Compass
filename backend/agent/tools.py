@@ -305,8 +305,8 @@ def rerank(
         top_candidates = unchanged[:top_k]
         pairs = [
             (
-                str(candidate.get("filename", "")),
-                str(candidate.get("content_preview", "")),
+                query,
+                f"{candidate.get('filename', '')}\n{candidate.get('content_preview', '')}",
             )
             for candidate in top_candidates
         ]

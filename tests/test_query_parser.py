@@ -196,3 +196,92 @@ def test_week_start_is_monday_and_leap_month_boundaries():
     assert leap_case.filters["date"] == DateFilter(
         "modified_at", date(2024, 2, 1), date(2024, 2, 29)
     )
+
+
+@pytest.mark.parametrize(
+    ("query", "residual", "filters", "hints", "interpretations", "warnings"),
+    [
+        (
+            "pdf about indexing from last month",
+            "indexing",
+            {
+                "type": [".pdf"],
+                "date": DateFilter("modified_at", date(2026, 9, 1), date(2026, 9, 30)),
+            },
+            (),
+            ("last month = 1 Sep to 30 Sep 2026 (modified date)", "File type: .pdf"),
+            (),
+        ),
+        ("python notes", "", {}, ("notes", "python"), (), ()),
+        ("march madness bracket", "march madness bracket", {}, (), (), ()),
+        (
+            "files opened yesterday",
+            "",
+            {"date": DateFilter("last_accessed", date(2026, 10, 19), date(2026, 10, 19))},
+            (),
+            ("yesterday = 19 Oct to 19 Oct 2026 (last-accessed date)",),
+            (),
+        ),
+        (
+            ".docx annual report",
+            "annual report",
+            {"type": [".docx"]},
+            (),
+            ("File type: .docx",),
+            (),
+        ),
+        (
+            "files from yesterday",
+            "",
+            {"date": DateFilter("modified_at", date(2026, 10, 19), date(2026, 10, 19))},
+            (),
+            ("yesterday = 19 Oct to 19 Oct 2026 (modified date)",),
+            (),
+        ),
+        (
+            "csv data in March",
+            "data",
+            {
+                "type": [".csv"],
+                "date": DateFilter("modified_at", date(2026, 3, 1), date(2026, 3, 31)),
+            },
+            (),
+            ("in March = 1 Mar to 31 Mar 2026 (modified date)", "File type: .csv"),
+            (),
+        ),
+        (
+            "slides about budget",
+            "budget",
+            {},
+            (),
+            (),
+            ("'slides' is not an indexed file format.",),
+        ),
+        (
+            "not before October",
+            "not",
+            {"date": DateFilter("modified_at", None, date(2026, 9, 30))},
+            (),
+            ("before October = through 30 Sep 2026 (modified date)",),
+            ("Negation is unsupported; date filters are interpreted positively.",),
+        ),
+        (
+            "budget last week and yesterday",
+            "budget",
+            {"date": DateFilter("modified_at", date(2026, 10, 12), date(2026, 10, 18))},
+            (),
+            ("last week = 12 Oct to 18 Oct 2026 (modified date)",),
+            ("Multiple date phrases found; using the first ('last week').",),
+        ),
+    ],
+)
+def test_ten_hand_written_parser_cases(
+    query, residual, filters, hints, interpretations, warnings
+):
+    parsed = parse_query(query, FIXED_NOW)
+    assert parsed.raw == query
+    assert parsed.residual_text == residual
+    assert parsed.filters == filters
+    assert parsed.soft_hints == hints
+    assert parsed.interpretations == interpretations
+    assert parsed.warnings == warnings

@@ -460,17 +460,27 @@ def api_search(
         return empty_result
         
     try:
-        forced_strategy = {
-            "hybrid": "hybrid",
-            "keyword": "keyword",
-            "semantic": "semantic",
-        }.get(selected_mode)
-        res = route_and_search(
-            query,
-            limit=limit,
-            personalize=personalize,
-            force_strategy=forced_strategy,
-        )
+        if selected_mode == "agent":
+            from backend.agent.agent import run_agent_search
+
+            res = run_agent_search(
+                query,
+                limit=limit,
+                personalize=personalize,
+                ignore_filters=ignored_filters,
+            )
+        else:
+            forced_strategy = {
+                "hybrid": "hybrid",
+                "keyword": "keyword",
+                "semantic": "semantic",
+            }.get(selected_mode)
+            res = route_and_search(
+                query,
+                limit=limit,
+                personalize=personalize,
+                force_strategy=forced_strategy,
+            )
         res["mode"] = selected_mode
         if ignored_filters:
             res["ignore_filters"] = list(ignored_filters)

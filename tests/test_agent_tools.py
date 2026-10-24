@@ -1,6 +1,7 @@
 from datetime import date, datetime
 
 import pytest
+import numpy as np
 
 from backend.agent.config import AgentConfig
 from backend.agent.confidence import calculate_confidence, top_three_agreement
@@ -137,6 +138,66 @@ def test_semantic_tool_restricts_query_and_post_filters_results(monkeypatch):
     assert [item["filepath"] for item in result.candidates] == ["C:/ok.pdf"]
 
 
+def test_semantic_tool_returns_valid_matches_for_three_or_fewer_allowed_files(
+    indexed_db, monkeypatch
+):
+    import chromadb
+    from backend.search import semantic_search as semantic_module
+
+    client = chromadb.EphemeralClient()
+    collection = client.create_collection(
+        name="selective-filter-test",
+        metadata={"hnsw:space": "cosine"},
+    )
+    collection.add(
+        ids=["report-chunk", "other-chunk", "notes-chunk"],
+        embeddings=[[1.0, 0.0], [0.8, 0.2], [0.99, 0.01]],
+        metadatas=[
+            {"filepath": "C:/library/report.pdf", "filename": "report.pdf", "chunk_idx": 0},
+            {"filepath": "C:/library/other.pdf", "filename": "other.pdf", "chunk_idx": 0},
+            {"filepath": "C:/library/notes.txt", "filename": "notes.txt", "chunk_idx": 0},
+        ],
+        documents=[
+            "annual budget figures and planning details",
+            "project summary and schedule",
+            "meeting notes about annual budget planning",
+        ],
+    )
+
+    class RecordingCollection:
+        def __init__(self):
+            self.where = None
+
+        def count(self):
+            return collection.count()
+
+        def query(self, query_embeddings, n_results, include, where=None):
+            self.where = where
+            return collection.query(
+                query_embeddings=query_embeddings,
+                n_results=n_results,
+                include=include,
+                where=where,
+            )
+
+    class FakeModel:
+        def encode(self, texts):
+            return np.asarray([[0.1, 0.2] for _ in texts])
+
+    recording_collection = RecordingCollection()
+    monkeypatch.setattr(
+        semantic_module, "get_chroma_collection", lambda: recording_collection
+    )
+    monkeypatch.setattr(semantic_module, "get_transformer_model", lambda: FakeModel())
+
+    result = tools.semantic_tool("annual budget", {"type": [".pdf"]}, limit=5)
+    allowed = {"C:/library/report.pdf", "C:/library/other.pdf"}
+    assert 0 < len(result.candidates) <= 3
+    assert {candidate["filepath"] for candidate in result.candidates} <= allowed
+    assert all(candidate["file_type"] == ".pdf" for candidate in result.candidates)
+    assert set(recording_collection.where["filepath"]["$in"]) == allowed
+
+
 def test_hybrid_tool_preserves_component_evidence_and_filter_scope(monkeypatch):
     monkeypatch.setattr(
         tools,
@@ -177,6 +238,78 @@ def test_hybrid_tool_preserves_component_evidence_and_filter_scope(monkeypatch):
     }
 
 
+def test_agent_stops_on_exact_filename_match(indexed_db, monkeypatch):
+    from backend.agent.agent import run_agent_search
+
+    candidate = {
+        "id": 1,
+        "filepath": "C:/library/report.pdf",
+        "filename": "report.pdf",
+        "file_type": ".pdf",
+        "file_size": 20,
+        "modified_at": 1792454400.0,
+        "score": 0.4,
+        "strategy": "keyword",
+    }
+    calls = []
+
+    def keyword(query, filters, limit):
+        calls.append("keyword")
+        return tools.ToolResult([dict(candidate)], 1.0)
+
+    def unexpected(*args, **kwargs):
+        raise AssertionError("A confident exact-filename search must stop early.")
+
+    monkeypatch.setattr(tools, "keyword_tool", keyword)
+    monkeypatch.setattr(tools, "semantic_tool", unexpected)
+    monkeypatch.setattr(tools, "hybrid_fuse_tool", unexpected)
+    monkeypatch.setattr(tools, "rerank", unexpected)
+
+    result = run_agent_search("report.pdf", limit=5, personalize=False)
+    assert calls == ["keyword"]
+    assert result["strategy"] == "keyword"
+    assert result["trace"][0]["decision"] == "stop"
+    assert result["results"][0]["why"]
+
+
+def test_agent_escalates_then_reranks_low_confidence_results(indexed_db, monkeypatch):
+    from backend.agent.agent import run_agent_search
+
+    def low_result(strategy):
+        return tools.ToolResult(
+            [{
+                "id": 1,
+                "filepath": "C:/library/report.pdf",
+                "filename": "report.pdf",
+                "file_type": ".pdf",
+                "score": 0.2,
+                "strategy": strategy,
+            }],
+            1.0,
+        )
+
+    monkeypatch.setattr(tools, "keyword_tool", lambda *a, **k: low_result("keyword"))
+    monkeypatch.setattr(tools, "semantic_tool", lambda *a, **k: low_result("semantic"))
+    monkeypatch.setattr(tools, "hybrid_fuse_tool", lambda *a, **k: low_result("hybrid"))
+    monkeypatch.setattr(
+        tools,
+        "rerank",
+        lambda query, candidates, config: tools.ToolResult(
+            [{**candidates[0], "score": 0.8, "reranked": True}],
+            2.0,
+        ),
+    )
+
+    result = run_agent_search("find annual budget planning", limit=5, personalize=False)
+    assert [step["tool"] for step in result["trace"]] == [
+        "keyword_search",
+        "semantic_search",
+        "hybrid_fuse",
+        "rerank",
+    ]
+    assert result["reranked"] is True
+
+
 def test_confidence_normalizes_scores_and_calculates_agreement():
     keyword = [
         {"filepath": "a", "filename": "budget.pdf", "score": 0.9},
@@ -203,7 +336,10 @@ def test_confidence_normalizes_scores_and_calculates_agreement():
 def test_reranker_sorts_top_k_and_converts_logits(monkeypatch):
     class FakeCrossEncoder:
         def predict(self, pairs, batch_size, show_progress_bar):
-            assert pairs == [("first.txt", "one"), ("second.txt", "two")]
+            assert pairs == [
+                ("query", "first.txt\none"),
+                ("query", "second.txt\ntwo"),
+            ]
             assert batch_size == 16
             assert show_progress_bar is False
             return [-2.0, 2.0]
