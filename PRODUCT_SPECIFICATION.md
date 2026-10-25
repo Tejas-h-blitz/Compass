@@ -1,18 +1,18 @@
 # Compass: Product Specification & Technical Status Report
 - **Project Title**: Compass Local Desktop Search & File Recommendations
 - **Repository**: [Tejas-h-blitz/Compass](https://github.com/Tejas-h-blitz/Compass)
-- **Status**: Working Windows prototype — local search, recommendations, live indexing, demo mode, and desktop shell implemented; packaging and advanced RAG remain future work
-- **Last updated**: October 20, 2026
-- **Implementation reviewed through**: `3b8d890` (`feat: refine search and onboarding experience`)
+- **Status**: Working Windows prototype — local search, a deterministic rule-based search agent, recommendations, live indexing, demo mode, and desktop shell are implemented; packaging and advanced RAG remain future work
+- **Last updated**: October 25, 2026
+- **Implementation reviewed through**: Tasks 1–7 on `phase3-agent-loop`
 - **License**: MIT
 
 ---
 
 ## 1. Executive Summary
 
-**Compass** is a local-first Windows desktop file search and recommendation application. It combines keyword retrieval with local semantic search and presents results in a keyboard-friendly interface. It is a search and recommendation product; conversational question answering and autonomous agent workflows are not currently implemented.
+**Compass** is a local-first Windows desktop file search and recommendation application. It combines keyword retrieval with local semantic search and presents results in a keyboard-friendly interface. Its default search mode is a deterministic, rule-based tool-using cascade agent; it is neither LLM-based nor learned. Conversational question answering is not implemented.
 
-The application indexes only user-selected monitored folders, extracts text from supported file types, and stores its search data locally. Search queries are routed between SQLite FTS5 keyword search and ChromaDB vector retrieval using the `all-MiniLM-L6-v2` embedding model; hybrid results and access-history personalization are also supported. At runtime, indexing, embeddings, search data, and retrieval are local and do not require an external AI API. If model weights are not already available locally, the embedding library may need network access to obtain them. Compass also offers zero-query recommendations, automatic incremental indexing, safe file opening, and an isolated demo profile.
+The application indexes only user-selected monitored folders, extracts text from supported file types, and stores its search data locally. The agent parses supported date/type filters, estimates complexity, selects metadata, keyword, semantic, or hybrid tools, checks confidence, and conditionally reranks. The legacy router remains available for comparison. At runtime, indexing, embeddings, search data, and retrieval are local and do not require an external AI API. If model weights are not already available locally, the embedding library may need network access to obtain them. Compass also offers zero-query recommendations, automatic incremental indexing, safe file opening, and an isolated demo profile.
 
 The current UI starts with six search results and appends the next batch as the user scrolls. Each result shows the selected search strategy and file metadata without showing document contents by default. The sidebar focuses on monitored folders and library/index controls; the first-run setup provides folder selection, skip, and demo choices.
 
@@ -32,8 +32,8 @@ The current UI starts with six search results and appends the next batch as the 
                           └───────▲───────────────▲───────────────┘
                                   │               │
             ┌─────────────────────┴──────┐ ┌──────┴───────────────────────┐
-            │   Dynamic Query Router     │ │ Proactive Recommendation Eng.│
-            │  (backend/router/router.py)│ │(backend/search/recommend.py) │
+            │ Rule-Based Search Agent + Router│ │ Proactive Recommendation Eng.│
+            │ (backend/agent + router/router)│ │(backend/search/recommend.py) │
             └───────┬─────────────┬──────┘ └──────────────▲───────────────┘
                     │             │                       │
       ┌─────────────▼──────┐ ┌────▼──────────────┐        │
@@ -64,7 +64,7 @@ The current UI starts with six search results and appends the next batch as the 
 | **Embedding Model** | `sentence-transformers/all-MiniLM-L6-v2` | PyTorch / HuggingFace | Lightweight ~90MB local model executing fast CPU inference (384-dimensional dense embeddings). |
 | **Ingestion & Scanner** | Python `os`, `pathlib`, `pypdf`, `python-docx` | `backend/scanner/scanner.py` | Recursive traversal of monitored roots; text extraction for supported text/code files, PDF, and DOCX; metadata/hash updates and pruning. |
 | **Security Guardrail** | Regex sanitizer, path filters | `backend/scanner/scanner.py` | Path blacklist plus best-effort secret redaction: exclusion of private keys, `.env` files, system folders, Office lock files (`~$*`), and in-flight secret redaction. |
-| **Query Classifier & Router** | Regex intent classifier, score blender | `backend/router/router.py` | Classifies queries into `keyword`, `semantic`, or `hybrid`; parallel execution; latency metric tracking. |
+| **Agent & Legacy Router** | Deterministic parser, tool cascade, confidence thresholds | `backend/agent/`, `backend/router/router.py` | Default rule-based planner with metadata/keyword/semantic/hybrid tools, confidence-driven escalation, optional reranking, trace; preserves the legacy router mode. |
 | **Personalization Engine** | Exponential recency decay algorithm | `backend/search/personalize.py` | Blends base search score with historical user interactions (frequency $S_{freq}$ and recency $S_{rec}$). |
 | **Proactive Recommendations**| Multi-factor affinity scorer | `backend/search/recommend.py` | Generates intelligent zero-query file suggestions based on user access patterns and disk modification recency. |
 | **Platform Launcher** | Python `os.startfile`, `subprocess` | `backend/platform/launcher.py` | Isolated OS launcher with safe Explorer reveal containment for script/executable extensions. |
@@ -75,11 +75,25 @@ The current UI starts with six search results and appends the next batch as the 
 
 ## 3. Mathematical & Algorithmic Specifications
 
-### 3.1. Dynamic Query Routing
-To prevent wasteful neural transformer inference on simple lookups:
+### 3.1. Legacy Dynamic Query Routing
+The `router` search mode preserves the existing phrase/length classifier:
 - **Keyword Route**: Selected if query has $\le 2$ words or contains an explicit file extension (`.pdf`, `.docx`, `.py`, `.txt`, etc.).
 - **Semantic Route**: Selected if query contains conceptual or natural language marker patterns (e.g., *"how to..."*, *"something about..."*, *"notes on..."*, *"overview of..."*).
-- **Hybrid Route**: Selected for multi-token ambiguous queries, executing FTS5 and ChromaDB in parallel.
+- **Hybrid Route**: Selected for multi-token ambiguous queries, executing the existing FTS5 and ChromaDB retrieval paths.
+
+This legacy route is available as `mode=router`; it is not the default agent planner.
+
+### 3.5. Rule-Based Agent Cascade
+
+The default agent performs a deterministic perceive → plan → act → observe → decide
+loop. It begins with metadata-only browse, keyword search, or semantic search based on
+the parsed query and complexity heuristic. It evaluates exact-name hits, normalized
+top-score/margin, and keyword/semantic agreement before escalating to fusion or optional
+cross-encoder reranking. It caps tool steps and rerank work with configuration, relaxes
+empty filters in a visible fixed order, applies the existing personalization blend last,
+and exposes its plan, trace, and evidence-based `why` strings. The implementation is
+rule-based, not LLM-based or learned; thresholds are manually configured and any tuning
+uses only the development split.
 
 ### 3.2. Hybrid Score Fusion
 Hybrid search normalizes keyword score $S_{kw} \in [0, 1]$ and semantic cosine similarity $S_{sem} \in [0, 1]$, computing a weighted linear blend:
@@ -124,7 +138,8 @@ Files are tagged dynamically with status badges:
 |:---|:---|:---:|
 | **Low-Millisecond Keyword Search** | SQLite FTS5 table with BM25 ranking, snippet generation, and exact token matching (mean 3.22 ms, p95 4.61 ms from eval). | **Implemented** |
 | **Local Dense Vector Retrieval** | `all-MiniLM-L6-v2` generating 384-dim embeddings stored persistently in local ChromaDB. | **Implemented** |
-| **Adaptive Query Routing** | Intent classifier routing between Keyword, Semantic, and Hybrid paths with latency tracking. | **Implemented** |
+| **Rule-Based Agent Search** | Deterministic query parsing and complexity estimate; metadata, keyword, semantic, hybrid, confidence, and rerank tools with trace and evidence-based reasons. | **Implemented** |
+| **Legacy Router Mode** | Original query classifier and retrieval behavior remains available as `mode=router`. | **Implemented** |
 | **Personalization Engine** | Interaction logger, frequency normalization, exponential recency decay, and cold-start fallback. | **Implemented** |
 | **Monitored Folder Scoping** | Users add and remove approved directory roots through the UI or API; the index is scoped to these roots. | **Implemented** |
 | **Security Guardrails** | Path blacklist plus best-effort secret redaction: blacklist for sensitive directories (`.ssh`, `.aws`, `.git`, `AppData`, etc.), credentials, and private keys. | **Implemented** |
@@ -138,7 +153,8 @@ Files are tagged dynamically with status badges:
 | **Native OS File Launching & Safe Reveal** | Strict allowlist: validates normalized path, disk existence, index membership, and monitored path containment. Dangerous executable/script extensions (.exe, .py, .bat, etc.) are blocked from execution and revealed in Explorer instead. | **Implemented** |
 | **API Session Authentication & Host Shield** | Single-use launch code exchange, `HttpOnly` session cookie, DNS-rebinding `Host` header checks, and cross-origin `Origin` checks. | **Implemented** |
 | **Automated Test Suite** | Core pipeline, API, indexing, demo-mode, recommendation, validation, and security test modules are present under `tests/`. Test results depend on the environment; consult the current test run rather than treating an old count as a release guarantee. | **Implemented** |
-| **Rigorous Evaluation Framework** | Ground-truth benchmarking script (`eval/run_eval.py`) measuring precision, recall, MRR, latency. | **Implemented** |
+| **Legacy Evaluation Framework** | Existing 30-query `eval/run_eval.py` measures precision, recall, MRR, and latency for the unchanged legacy router/retrieval paths. | **Implemented** |
+| **Agent Evaluation Framework** | Synthetic 300-file corpus, stratified 150-query dev/test sets, multi-system metrics, bootstrap comparisons, and dev-only threshold tuning. | **Implemented** |
 
 ---
 
@@ -148,7 +164,7 @@ Compass implements local-first security hardening designed to treat the local AP
 
 1. **Session Authentication & Launch Code Lifecycle**:
    - At startup, `app.py` generates a single-use launch token via `secrets.token_urlsafe(32)`.
-   - The launcher opens `http://127.0.0.1:8000/?launch=<code>`.
+   - The launcher opens the runtime-selected loopback port: `http://127.0.0.1:<port>/?launch=<code>`.
    - The backend validates the code using constant-time comparison (`hmac.compare_digest`), immediately consumes it so it cannot be reused, sets an `HttpOnly`, `SameSite=Strict` session cookie (`compass_session`), and redirects with HTTP 303 to clean `/`.
    - All `/api/*` endpoints require a valid session cookie. Unauthenticated requests return HTTP 401 Unauthorized.
    - If the frontend is loaded without an active session, an unauthorized overlay is presented ("Open Compass from the app window").
@@ -174,20 +190,33 @@ Compass implements local-first security hardening designed to treat the local AP
 
 ## 6. Empirical Benchmark & Performance Metrics
 
-From the evaluation test runner (`eval/run_eval.py`):
+### 6.1 Legacy Evaluation (October 24, 2026)
 
-> **Evaluation Caveat**: The evaluation set consists of **30 queries** (10 keyword, 10 semantic, 10 hybrid from `eval/test_queries.json`) evaluated across the test corpus. Note that this test suite is small and partly synthetic; semantic and hybrid retrieval achieved identical empirical scores on this specific query mix (P@1 = 0.967, R@3 = 1.000, MRR = 0.983).
+`eval/run_eval.py` evaluates 30 queries against the legacy test corpus. The table below
+compares the pre-Task-1 baseline (`3b8d890`) and the current legacy paths (`44ebeb5`).
+Precision/recall/MRR metrics are identical; observed latency varies between runs and
+machines. This small, synthetic benchmark is a regression check, not evidence of
+general-purpose ranking quality.
 
-| Retrieval Configuration | Precision@1 | Precision@3 | Recall@3 | MRR | Mean Latency | p95 Latency |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Keyword-Only (FTS5)** | 0.467 | 0.156 | 0.467 | 0.467 | **3.22 ms** | **4.61 ms** |
-| **Semantic-Only (ChromaDB)** | **0.967** | **0.333** | **1.000** | **0.983** | 18.10 ms | 22.11 ms |
-| **Hybrid-Only (Fused)** | **0.967** | **0.333** | **1.000** | **0.983** | 19.30 ms | 22.47 ms |
-| **Dynamic Router (Compass)** | **0.967** | **0.333** | **1.000** | **0.983** | **12.76 ms** | **19.97 ms** |
+| Retrieval Configuration | Baseline P@1 / P@3 / R@3 / MRR | Current P@1 / P@3 / R@3 / MRR | Baseline mean / p95 ms | Current mean / p95 ms |
+|:---|:---:|:---:|:---:|:---:|
+| Keyword-only | .467 / .156 / .467 / .467 | .467 / .156 / .467 / .467 | 5.33 / 7.33 | 5.36 / 7.16 |
+| Semantic-only | .900 / .333 / 1.000 / .944 | .900 / .333 / 1.000 / .944 | 32.49 / 45.50 | 36.01 / 54.56 |
+| Hybrid-only | .933 / .333 / 1.000 / .967 | .933 / .333 / 1.000 / .967 | 53.55 / 63.56 | 54.77 / 62.48 |
+| Legacy dynamic router | .933 / .333 / 1.000 / .967 | .933 / .333 / 1.000 / .967 | 39.30 / 60.16 | 40.12 / 66.34 |
 
-### Key Benchmark Findings:
-1. **Accuracy Parity**: The Dynamic Router matches the semantic accuracy of ChromaDB (Precision@1 = **0.967**, Recall@3 = **1.000**, MRR = **0.983**).
-2. **Latency Reduction**: The Router reduces average retrieval latency from 19.30 ms to **12.76 ms** (about **34% lower mean latency on this query mix**), routing simple token and file extension lookups to SQLite FTS5 in **3.22 ms**.
+The evaluation also reported 100% router agreement with the best per-query MRR among
+the three forced legacy strategies on this 30-query set. This is a small sample and
+must not be generalized. The personalization-on ranking metrics were also unchanged
+between these two runs.
+
+### 6.2 Agent Evaluation
+
+The new evaluation methodology and measured development/held-out results are recorded
+in Section 10.7 and the generated `eval/reports/` outputs. It compares keyword,
+semantic, always-hybrid, legacy router, hybrid plus reranking, agent without reranking,
+and full agent. The synthetic AI-assisted test split is reserved from threshold tuning;
+its results and failures are reported without omitting comparisons where the agent loses.
 
 ---
 
@@ -246,45 +275,19 @@ Compass features an installed background application shell designed for seamless
 
 ## 9. Current Technical Boundaries & What is NOT Yet Implemented
 
-To give a clear baseline for future development, here are the architectural boundaries of the current implementation:
-
 1. **Platform Support**: The desktop shell and native folder picker are Windows-specific. macOS and Linux desktop support is not implemented.
 2. **Document Types**: The index accepts `.txt`, `.md`, `.pdf`, `.docx`, `.py`, `.js`, `.ts`, `.html`, `.css`, `.java`, `.c`, `.cpp`, `.h`, `.json`, `.yaml`, `.yml`, and `.csv`. OCR for images and text extraction from `.pptx` and `.xlsx` are not implemented.
 3. **Interactive Chat / Answer Generation**: Search retrieves and ranks files; it does not answer questions by synthesizing document contents or provide conversational RAG.
 4. **Multimodal Search**: Image understanding and image/vector search are not implemented.
 5. **Packaging & Distribution**: A signed installer and managed update mechanism are not implemented.
-6. **Search Result Paging**: The UI retrieves an initial six results and appends additional six-result batches on scroll. It does not currently expose numbered pages or a separate “load more” button.
+6. **Agent Reasoning Scope**: The agent is rule-based, deterministic, and manually thresholded; it is not an LLM, does not learn from user feedback, and does not generate natural-language answers.
+7. **Query Grammar**: Date/type extraction supports a defined hand-written grammar, not general natural-language date parsing. Semantic negation is unsupported (for example, “not before October” is interpreted as a positive date filter with a warning); unsupported formats such as slides/spreadsheets are warnings rather than retrievable file types.
+8. **Evaluation Corpus**: The 300-file agent corpus and benchmark queries are synthetic and AI-assisted. Of 150 queries, 76 carry a `handwritten` source label; this is a dataset label, not independent human validation. The test split is held out from threshold tuning; results do not establish performance on users' personal files.
+9. **Search Result Paging**: The UI retrieves an initial six results and appends additional six-result batches on scroll. It does not expose numbered pages or a separate “load more” button.
 
 ---
 
 ## 10. Implemented Product Capabilities
-
-### 10.7 Rule-Based Agentic Search (Tasks 1–5)
-
-The default `agent` mode is a deterministic, rule-based perceive → plan → act → observe
-cascade. It is not LLM-based or learned. It parses supported date/type filters, estimates
-query complexity, begins with metadata browse, keyword, or semantic retrieval, and
-escalates to fusion and optional cross-encoder reranking when confidence is insufficient.
-It enforces a configurable step and latency budget, relaxes filters in the documented
-type-then-date order when no candidates remain, and records each query's plan and tool
-trace in the additive `agent_trace` SQLite table. Result explanations are generated from
-filename, filter, retrieval, rerank, and personalization signals; document contents are
-not exposed in explanations.
-
-Search modes remain selectable: `agent`, the unchanged legacy `router`, `hybrid`,
-`keyword`, and `semantic`. `/api/search` validates the mode and `ignore_filters` values.
-The UI exposes removable filter chips, parser warnings and filter-relaxation notices,
-the expandable “How Compass searched” trace, per-result reasons, and a collapsed
-advanced mode selector. Agent-mode result candidates are cached for 60 seconds using
-index/access generations, so increasing the result limit for scroll batches preserves
-the earlier ranking.
-
-Migrations use SQLite `PRAGMA user_version`: existing unversioned databases are
-baselined without discarding their data, and migration 2 adds `agent_trace`. Chroma
-chunks store filepath, filename, and chunk index as metadata; supported Chroma metadata
-filters restrict semantic retrieval to permitted filepaths, with post-filtering as a
-second guard. The cross-encoder is optional at runtime; when unavailable, retrieval
-continues and the trace records the skip.
 
 ### 10.1  Live Incremental Indexing
 
@@ -339,7 +342,9 @@ The dialog is responsive, provides visible keyboard focus styles, and can be dis
 ### 10.4 Search, Sidebar & Accessibility
 
 - Search results render in one column, with six results fetched initially and the next batch appended automatically as the user scrolls near the end.
-- Each result displays filename, path, available type/size/modified-date metadata, and the query strategy (`keyword`, `semantic`, or `hybrid`). Document preview content is not shown in the initial result card.
+- Each result displays filename, path, available type/size/modified-date metadata, and its retrieval strategy. Document preview content is not shown in the initial result card.
+- Agent mode displays parsed filter chips, warnings, visible relaxed-filter notices, an expandable trace, and evidence-derived per-result reasons. Filter chips have keyboard-accessible remove controls that re-run the query.
+- A collapsed advanced selector supports agent, legacy router, always-hybrid, keyword, and semantic modes; the UI renders HTTP 400 validation errors without hiding the message.
 - The monitored-folder sidebar lists folder name, indexed-file count, and watcher state; add and accessible remove controls remain available.
 - The library panel provides current indexing state, indexed-file count, rescan, and full re-index actions. Pause/resume is shown only while indexing is active or paused; progress is displayed while relevant.
 - Redundant sidebar storage/privacy cards and the bottom privacy footer were removed. Privacy information remains available in the onboarding experience and relevant interface labels/tooltips.
@@ -349,17 +354,103 @@ The dialog is responsive, provides visible keyboard focus styles, and can be dis
 
 | Metric | Result | Methodology |
 |:---|:---:|:---|
-| Index throughput | **~120 files/s** | `tools/measure_index_throughput.py`: 200 synthetic `.txt` files, forced re-scan, wall-clock timing. |
-| Watchdog event-to-index latency (P50) | **< 2.0 s** | `tools/measure_watch_latency.py`: 20 file-write events, median `mtime` → DB-visible latency. |
-| Watchdog event-to-index latency (P95) | **< 4.5 s** | Same tool, 95th percentile (includes ChromaDB embedding cold-start on first event). |
-| Demo corpus setup time | **< 3 s** | Historical benchmark: 50 synthetic files copied and `utime` applied in-process; the current demo corpus contains 45 files. |
-| Onboarding first-render | **< 100 ms** | Static HTML/CSS; no blocking network calls. |
+| Metric | Result | Methodology |
+|:---|:---:|:---|
+| Index throughput | **~120 files/s (historical)** | `tools/measure_index_throughput.py` force-scans the 45-file `sample_corpus`. The timed interval includes filesystem traversal/stat, extraction, sanitization, SQLite/FTS writes, text chunking, embedding generation, and Chroma upsert; it is not a metadata-only copy benchmark. The script does not record per-file size distribution, so this throughput is specific to that corpus and its file sizes. |
 
-> **Measurement note**: These are historical measurements from the documented synthetic test corpus and tooling, not guaranteed performance for every machine or user library. Re-run the benchmark scripts to establish current machine-specific results.
+> No verified measurements are available for watchdog P50/P95, demo setup duration, or onboarding first-render. Earlier `<2.0 s`, `<4.5 s`, `<3 s`, and `<100 ms` claims have been removed rather than presented as measured facts.
 
 ### 10.6 Current Product State
 
 Core search, recommendations, security controls, Windows desktop shell, live indexing, demo mode, and the current search/sidebar/onboarding experience are implemented. The application remains a working prototype rather than a packaged release: installer/update distribution, OCR and additional office formats, image search, and conversational RAG remain unimplemented.
+
+### 10.7 Rule-Based Agentic Search (Tasks 1–5)
+
+The default `agent` mode is a deterministic, rule-based perceive → plan → act → observe
+cascade. It is not LLM-based or learned. It parses supported date/type filters, estimates
+query complexity, begins with metadata browse, keyword, or semantic retrieval, and
+escalates to fusion and optional cross-encoder reranking when confidence is insufficient.
+It enforces a configurable step and latency budget, relaxes filters in the documented
+type-then-date order when no candidates remain, and records each query's plan and tool
+trace in the additive `agent_trace` SQLite table. Result explanations are generated from
+filename, filter, retrieval, rerank, soft-hint, and personalization signals; document
+contents are not exposed in explanations.
+
+Search modes remain selectable: `agent`, the unchanged legacy `router`, `hybrid`,
+`keyword`, and `semantic`. `/api/search` validates the mode and `ignore_filters` values.
+Agent-mode result candidates are cached for 60 seconds using index/access generations,
+so scroll batches preserve earlier ranking. Migrations use SQLite `PRAGMA user_version`;
+existing unversioned databases are baselined without data loss, and migration 2 adds
+`agent_trace`. Chroma chunks store filepath, filename, and chunk index as metadata;
+metadata filters restrict semantic retrieval to permitted filepaths and post-filtering
+provides a second guard. If the optional cross-encoder is unavailable, retrieval
+continues and the trace records the skip.
+
+### 10.8 Agent Evaluation Methodology and Results
+
+`tools/build_eval_corpus.py` deterministically creates 300 synthetic documents across
+eight supported formats and 14 topic labels. `eval/agent_queries.json` contains 150
+stratified queries (90 development, 60 held-out test); more than 40% are marked
+handwritten paraphrases. `eval/author_queries.json` is reserved for additional
+author-written examples. The data is synthetic and AI-assisted, not representative of
+personal file libraries. Of the queries, 76/150 carry a `handwritten` source label and
+62 have explicit expected file-type filters; the source label does not imply independent
+human validation.
+
+`eval/run_agent_eval.py` compares keyword-only, semantic-only, always-hybrid, legacy
+router, hybrid plus reranking, agent without reranking, and full agent. It reports
+P@1/P@3/Recall@3/MRR/nDCG@5, warm latency mean/P50/P95, tool calls, first-step stop
+rate, reranker invocation rate, parser filter precision/recall, per-category metrics,
+1000-resample bootstrap intervals, paired comparisons, and a complexity-vs-cheapest-
+strategy confusion table. `tools/tune_agent_thresholds.py` refuses all splits except
+`dev` and writes the selected values to `backend/agent/config.json`. On 90 development
+queries, the four-point grid selected `tau_kw=0.80`, `delta_kw=0.20`, `tau_sem=0.70`,
+and `delta_fused=0.12` (P@1 0.567, MRR 0.629, mean agent latency 862.7 ms, within the
+1,500 ms budget). Evaluation warms the retrieval models once, then measures one run
+per query/system by default; the measured-run count is recorded in each report and can
+be raised with `--repeats`. The
+held-out test split is run once after development evaluation;
+generated Markdown/JSON reports, including failure traces, are saved under
+`eval/reports/`. See those reports for the measured comparisons and limitations; no
+result is omitted when the agent trails a baseline.
+
+Development evaluation on all 90 dev queries (one measured run per query/system):
+
+| System | P@1 | MRR | Mean ms | P95 ms |
+|:---|---:|---:|---:|---:|
+| Keyword | 0.311 | 0.344 | 22.7 | 57.0 |
+| Semantic | 0.189 | 0.251 | 134.3 | 362.8 |
+| Always-hybrid | 0.267 | 0.345 | 172.3 | 467.1 |
+| Legacy router | 0.289 | 0.356 | 126.2 | 438.7 |
+| Hybrid + reranker | 0.400 | 0.482 | 9,770.9 | 4,548.7 |
+| Agent, reranker disabled | 0.611 | 0.654 | 395.1 | 1,684.8 |
+| Full agent with tuned thresholds | 0.578 | 0.639 | 814.0 | 2,296.7 |
+
+The no-reranker agent led the full agent on this split's ranking metrics; the full
+agent did not outperform every baseline. Reranking-only hybrid showed a long latency
+outlier, so mean latency substantially exceeds its P95. Parser filter precision/recall
+was 1.000/1.000; complexity-estimator agreement with the cheapest successful strategy
+was 0.311. These are synthetic-corpus results, not a prediction for user libraries.
+
+The held-out test split was run once after tuning, with no test-driven configuration
+changes. Results on all 60 test queries:
+
+| System | P@1 | MRR | Mean ms | P95 ms |
+|:---|---:|---:|---:|---:|
+| Keyword | 0.317 | 0.344 | 12.9 | 49.1 |
+| Semantic | 0.250 | 0.284 | 84.0 | 324.0 |
+| Always-hybrid | 0.317 | 0.369 | 126.5 | 429.0 |
+| Legacy router | 0.317 | 0.369 | 109.1 | 448.0 |
+| Hybrid + reranker | 0.350 | 0.454 | 1,905.1 | 5,972.1 |
+| Agent, reranker disabled | 0.617 | 0.654 | 435.8 | 840.5 |
+| Full agent with dev-tuned thresholds | 0.533 | 0.614 | 767.3 | 2,833.7 |
+
+On held-out data the no-reranker agent outperformed the full agent on P@1/MRR and
+latency; the full agent was not the best-performing system. Parser filter
+precision/recall was 1.000/1.000 and complexity-estimator agreement was 0.317. The
+full agent had MRR below 1.0 on 28/60 cases; category-level failure details and traces
+are in `eval/reports/agent_failures.md`. Full JSON/Markdown reports are in
+`eval/reports/agent_eval_test_a5f77f544c9b.*`.
 
 ---
 

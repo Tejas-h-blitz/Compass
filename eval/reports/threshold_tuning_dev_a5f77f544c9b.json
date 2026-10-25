@@ -1,0 +1,74 @@
+{
+  "split": "dev",
+  "run_date": "2026-10-25T07:41:05.084471+00:00",
+  "git_head": "a5f77f544c9b",
+  "query_count": 90,
+  "selected": {
+    "grid_index": 2,
+    "thresholds": {
+      "tau_kw": 0.8,
+      "delta_kw": 0.2,
+      "tau_sem": 0.7,
+      "delta_fused": 0.12
+    },
+    "p@1": 0.5666666666666667,
+    "mrr": 0.6287037037037037,
+    "mean_latency_ms": 862.6686666666667,
+    "within_latency_budget": true
+  },
+  "grid": [
+    {
+      "grid_index": 1,
+      "thresholds": {
+        "tau_kw": 0.65,
+        "delta_kw": 0.1,
+        "tau_sem": 0.6,
+        "delta_fused": 0.08
+      },
+      "p@1": 0.5333333333333333,
+      "mrr": 0.6161111111111112,
+      "mean_latency_ms": 859.8807777777778,
+      "within_latency_budget": true
+    },
+    {
+      "grid_index": 2,
+      "thresholds": {
+        "tau_kw": 0.8,
+        "delta_kw": 0.2,
+        "tau_sem": 0.7,
+        "delta_fused": 0.12
+      },
+      "p@1": 0.5666666666666667,
+      "mrr": 0.6287037037037037,
+      "mean_latency_ms": 862.6686666666667,
+      "within_latency_budget": true
+    },
+    {
+      "grid_index": 3,
+      "thresholds": {
+        "tau_kw": 0.9,
+        "delta_kw": 0.25,
+        "tau_sem": 0.8,
+        "delta_fused": 0.16
+      },
+      "p@1": 0.5111111111111111,
+      "mrr": 0.5957407407407408,
+      "mean_latency_ms": 1149.3784444444445,
+      "within_latency_budget": true
+    },
+    {
+      "grid_index": 4,
+      "thresholds": {
+        "tau_kw": 0.7,
+        "delta_kw": 0.15,
+        "tau_sem": 0.75,
+        "delta_fused": 0.1
+      },
+      "p@1": 0.5444444444444444,
+      "mrr": 0.6198148148148148,
+      "mean_latency_ms": 789.2805555555556,
+      "within_latency_budget": true
+    }
+  ],
+  "test_split_used": false
+}

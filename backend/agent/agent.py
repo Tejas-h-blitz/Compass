@@ -30,7 +30,6 @@ def _tool_call(name: str, query: str, filters: Dict[str, Any], limit: int) -> to
 def _explain(
     candidates: List[Dict[str, Any]],
     query: str,
-    hints: Sequence[str],
     interpretations: Sequence[str],
 ) -> None:
     terms = [term.casefold() for term in query.split() if len(term) > 1]
@@ -49,8 +48,9 @@ def _explain(
             why.append(f"Keyword result ranked #{evidence['kw_rank']}")
         if evidence.get("rerank_rank"):
             why.append(f"Reranked #{evidence['rerank_rank']}")
-        if hints:
-            why.append("Related to " + ", ".join(hints))
+        matched_hints = evidence.get("soft_hints_matched", [])
+        if matched_hints:
+            why.append("Related to " + ", ".join(matched_hints))
         if not why:
             why.append(f"Matched by {candidate.get('strategy', 'search')}")
         candidate["evidence"] = evidence
@@ -202,8 +202,16 @@ def run_agent_search(
             }[name]
             if name == "keyword_search":
                 keyword_candidates = result.candidates
+                for rank, candidate in enumerate(result.candidates, start=1):
+                    evidence = dict(candidate.get("evidence", {}))
+                    evidence.update({"kw_score": float(candidate.get("score", 0.0)), "kw_rank": rank})
+                    candidate["evidence"] = evidence
             elif name == "semantic_search":
                 semantic_candidates = result.candidates
+                for rank, candidate in enumerate(result.candidates, start=1):
+                    evidence = dict(candidate.get("evidence", {}))
+                    evidence.update({"sem_score": float(candidate.get("score", 0.0)), "sem_rank": rank})
+                    candidate["evidence"] = evidence
             confidence = calculate_confidence(
                 result.candidates,
                 query,
@@ -235,6 +243,18 @@ def run_agent_search(
         last_result = None
         for name in tool_order:
             if steps >= agent_config.max_steps:
+                break
+            elapsed = (time.perf_counter() - started) * 1000
+            if not metadata_only and elapsed >= agent_config.latency_budget_ms:
+                trace.append({
+                    "tool": name,
+                    "reason": "The remaining retrieval step would exceed the latency budget.",
+                    "n_results": len(full_candidates),
+                    "top1": confidence.top1 if confidence else 0.0,
+                    "margin": confidence.margin if confidence else 0.0,
+                    "elapsed_ms": 0.0,
+                    "decision": "skipped: budget exhausted",
+                })
                 break
             last_result, confident = execute(name, active_filters)
             full_candidates = last_result.candidates
@@ -299,10 +319,19 @@ def run_agent_search(
             candidate["evidence"] = dict(candidate.get("evidence", {}))
             if active_filters:
                 candidate["evidence"]["filters_matched"] = sorted(active_filters)
+            content = " ".join(
+                (str(candidate.get("filename", "")), str(candidate.get("content_preview", "")))
+            ).casefold()
+            matched_hints = [hint for hint in parsed.soft_hints if hint.casefold() in content]
+            candidate["evidence"]["soft_hints_matched"] = matched_hints
+            if matched_hints:
+                candidate["score"] = min(
+                    1.0,
+                    float(candidate.get("score", 0.0)) + 0.03 * len(matched_hints),
+                )
         _explain(
             full_candidates,
             residual,
-            parsed.soft_hints,
             parsed.interpretations,
         )
         if personalize and full_candidates:

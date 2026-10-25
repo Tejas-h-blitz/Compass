@@ -345,7 +345,9 @@
     "category": "exact_filename",
     "split": "dev",
     "source": "template",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".txt"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -463,7 +465,9 @@
     "category": "exact_filename",
     "split": "test",
     "source": "template",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".pdf"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -553,7 +557,9 @@
     "category": "exact_filename",
     "split": "test",
     "source": "template",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".json"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -731,7 +737,9 @@
     "category": "exact_filename",
     "split": "dev",
     "source": "template",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".docx"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -834,7 +842,9 @@
     "category": "exact_filename",
     "split": "dev",
     "source": "template",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".md"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -872,7 +882,9 @@
     "category": "exact_filename",
     "split": "dev",
     "source": "handwritten",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".pdf"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -974,7 +986,9 @@
     "category": "exact_filename",
     "split": "test",
     "source": "handwritten",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".docx"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -1056,7 +1070,9 @@
     "category": "exact_filename",
     "split": "test",
     "source": "handwritten",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".json"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -1193,7 +1209,9 @@
     "category": "exact_filename",
     "split": "test",
     "source": "template",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".csv"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -1479,7 +1497,9 @@
     "category": "exact_filename",
     "split": "test",
     "source": "handwritten",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".csv"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -1490,7 +1510,9 @@
     "category": "exact_filename",
     "split": "dev",
     "source": "template",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".json"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -1639,7 +1661,9 @@
     "category": "exact_filename",
     "split": "dev",
     "source": "handwritten",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".docx"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -1931,7 +1955,9 @@
     "category": "exact_filename",
     "split": "dev",
     "source": "handwritten",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".txt"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -2113,7 +2139,9 @@
     "category": "exact_filename",
     "split": "dev",
     "source": "template",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".pdf"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -2608,7 +2636,9 @@
     "category": "exact_filename",
     "split": "dev",
     "source": "handwritten",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".md"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -2619,7 +2649,9 @@
     "category": "exact_filename",
     "split": "test",
     "source": "handwritten",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".pdf"
+    },
     "modified_now": "2026-10-24"
   },
   {
@@ -2704,7 +2736,9 @@
     "category": "hard_cases",
     "split": "dev",
     "source": "template",
-    "expected_filters": {},
+    "expected_filters": {
+      "type": ".pdf"
+    },
     "modified_now": "2026-10-24"
   },
   {

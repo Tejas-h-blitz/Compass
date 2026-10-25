@@ -213,7 +213,11 @@ def build_queries(manifest: list, seed: int = 7719) -> list:
                 row = all_rows[(index * 7) % len(all_rows)]
                 query = row["filename"]
                 expected = [row["filename"]]
-                filters = {}
+                filters = (
+                    {"type": row["file_type"]}
+                    if row["file_type"] in FILTER_FORMATS
+                    else {}
+                )
             elif category == "short_keyword":
                 row = all_rows[(index * 11 + 4) % len(all_rows)]
                 term = TOPICS[row["topic"]]["terms"][index % len(TOPICS[row["topic"]]["terms"])]
@@ -272,7 +276,11 @@ def build_queries(manifest: list, seed: int = 7719) -> list:
                         item["filename"] for item in all_rows
                         if item["topic"] == row["topic"] and item["near_duplicate"]
                     ]
-                    filters = {}
+                    filters = (
+                        {"type": row["file_type"]}
+                        if row["file_type"] in FILTER_FORMATS
+                        else {}
+                    )
                 else:
                     query = f"spreadsheet about {TOPICS[row['topic']]['terms'][0]}"
                     expected, filters = [], {"unsupported_type": "spreadsheet"}
