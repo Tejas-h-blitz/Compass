@@ -1,0 +1,3002 @@
+[
+  {
+    "filename": "record_0000.pdf",
+    "file_type": ".pdf",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0001.docx",
+    "file_type": ".docx",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0002.md",
+    "file_type": ".md",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0003.txt",
+    "file_type": ".txt",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0004.py",
+    "file_type": ".py",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0005.js",
+    "file_type": ".js",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0006.csv",
+    "file_type": ".csv",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0007.json",
+    "file_type": ".json",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0008.pdf",
+    "file_type": ".pdf",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0009.docx",
+    "file_type": ".docx",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0010.md",
+    "file_type": ".md",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0011.txt",
+    "file_type": ".txt",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0012.py",
+    "file_type": ".py",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0013.js",
+    "file_type": ".js",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0014.docx",
+    "file_type": ".docx",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0015.md",
+    "file_type": ".md",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0016.txt",
+    "file_type": ".txt",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0017.py",
+    "file_type": ".py",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0018.js",
+    "file_type": ".js",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0019.csv",
+    "file_type": ".csv",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0020.json",
+    "file_type": ".json",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0021.pdf",
+    "file_type": ".pdf",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0022.docx",
+    "file_type": ".docx",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0023.md",
+    "file_type": ".md",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0024.txt",
+    "file_type": ".txt",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0025.py",
+    "file_type": ".py",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0026.js",
+    "file_type": ".js",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0027.csv",
+    "file_type": ".csv",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 1,
+    "near_duplicate": true
+  },
+  {
+    "filename": "record_0028.md",
+    "file_type": ".md",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0029.txt",
+    "file_type": ".txt",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0030.py",
+    "file_type": ".py",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0031.js",
+    "file_type": ".js",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0032.csv",
+    "file_type": ".csv",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0033.json",
+    "file_type": ".json",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0034.pdf",
+    "file_type": ".pdf",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0035.docx",
+    "file_type": ".docx",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0036.md",
+    "file_type": ".md",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0037.txt",
+    "file_type": ".txt",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0038.py",
+    "file_type": ".py",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0039.js",
+    "file_type": ".js",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0040.csv",
+    "file_type": ".csv",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0041.json",
+    "file_type": ".json",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0042.txt",
+    "file_type": ".txt",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0043.py",
+    "file_type": ".py",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0044.js",
+    "file_type": ".js",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0045.csv",
+    "file_type": ".csv",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0046.json",
+    "file_type": ".json",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0047.pdf",
+    "file_type": ".pdf",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0048.docx",
+    "file_type": ".docx",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0049.md",
+    "file_type": ".md",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0050.txt",
+    "file_type": ".txt",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0051.py",
+    "file_type": ".py",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0052.js",
+    "file_type": ".js",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0053.csv",
+    "file_type": ".csv",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0054.json",
+    "file_type": ".json",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0055.pdf",
+    "file_type": ".pdf",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0056.py",
+    "file_type": ".py",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0057.js",
+    "file_type": ".js",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0058.csv",
+    "file_type": ".csv",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0059.json",
+    "file_type": ".json",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0060.pdf",
+    "file_type": ".pdf",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0061.docx",
+    "file_type": ".docx",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0062.md",
+    "file_type": ".md",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0063.txt",
+    "file_type": ".txt",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0064.py",
+    "file_type": ".py",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0065.js",
+    "file_type": ".js",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0066.csv",
+    "file_type": ".csv",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0067.json",
+    "file_type": ".json",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0068.pdf",
+    "file_type": ".pdf",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0069.docx",
+    "file_type": ".docx",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 4,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0070.js",
+    "file_type": ".js",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0071.csv",
+    "file_type": ".csv",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0072.json",
+    "file_type": ".json",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0073.pdf",
+    "file_type": ".pdf",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0074.docx",
+    "file_type": ".docx",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0075.md",
+    "file_type": ".md",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0076.txt",
+    "file_type": ".txt",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0077.py",
+    "file_type": ".py",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0078.js",
+    "file_type": ".js",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0079.csv",
+    "file_type": ".csv",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0080.json",
+    "file_type": ".json",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0081.pdf",
+    "file_type": ".pdf",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0082.docx",
+    "file_type": ".docx",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0083.md",
+    "file_type": ".md",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 5,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0084.csv",
+    "file_type": ".csv",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0085.json",
+    "file_type": ".json",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0086.pdf",
+    "file_type": ".pdf",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0087.docx",
+    "file_type": ".docx",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0088.md",
+    "file_type": ".md",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0089.txt",
+    "file_type": ".txt",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0090.py",
+    "file_type": ".py",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0091.js",
+    "file_type": ".js",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0092.csv",
+    "file_type": ".csv",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0093.json",
+    "file_type": ".json",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0094.pdf",
+    "file_type": ".pdf",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0095.docx",
+    "file_type": ".docx",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0096.md",
+    "file_type": ".md",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0097.txt",
+    "file_type": ".txt",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 6,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0098.json",
+    "file_type": ".json",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0099.pdf",
+    "file_type": ".pdf",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0100.docx",
+    "file_type": ".docx",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0101.md",
+    "file_type": ".md",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0102.txt",
+    "file_type": ".txt",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0103.py",
+    "file_type": ".py",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0104.js",
+    "file_type": ".js",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0105.csv",
+    "file_type": ".csv",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0106.json",
+    "file_type": ".json",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0107.pdf",
+    "file_type": ".pdf",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0108.docx",
+    "file_type": ".docx",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0109.md",
+    "file_type": ".md",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0110.txt",
+    "file_type": ".txt",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0111.py",
+    "file_type": ".py",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0112.pdf",
+    "file_type": ".pdf",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 253,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0113.docx",
+    "file_type": ".docx",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 57,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0114.md",
+    "file_type": ".md",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 360,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0115.txt",
+    "file_type": ".txt",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 298,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0116.py",
+    "file_type": ".py",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 87,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0117.js",
+    "file_type": ".js",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 163,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0118.csv",
+    "file_type": ".csv",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 201,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0119.json",
+    "file_type": ".json",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 162,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0120.pdf",
+    "file_type": ".pdf",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 250,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0121.docx",
+    "file_type": ".docx",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 59,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0122.md",
+    "file_type": ".md",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 244,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0123.txt",
+    "file_type": ".txt",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 148,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0124.py",
+    "file_type": ".py",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 91,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0125.js",
+    "file_type": ".js",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 248,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0126.docx",
+    "file_type": ".docx",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 158,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0127.md",
+    "file_type": ".md",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 87,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0128.txt",
+    "file_type": ".txt",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 174,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0129.py",
+    "file_type": ".py",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 133,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0130.js",
+    "file_type": ".js",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 51,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0131.csv",
+    "file_type": ".csv",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 157,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0132.json",
+    "file_type": ".json",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 347,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0133.pdf",
+    "file_type": ".pdf",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 118,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0134.docx",
+    "file_type": ".docx",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 18,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0135.md",
+    "file_type": ".md",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 63,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0136.txt",
+    "file_type": ".txt",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 138,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0137.py",
+    "file_type": ".py",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 55,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0138.js",
+    "file_type": ".js",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 273,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0139.csv",
+    "file_type": ".csv",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 140,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0140.md",
+    "file_type": ".md",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 121,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0141.txt",
+    "file_type": ".txt",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 31,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0142.py",
+    "file_type": ".py",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 25,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0143.js",
+    "file_type": ".js",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 132,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0144.csv",
+    "file_type": ".csv",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 325,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0145.json",
+    "file_type": ".json",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 359,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0146.pdf",
+    "file_type": ".pdf",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 25,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0147.docx",
+    "file_type": ".docx",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 343,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0148.md",
+    "file_type": ".md",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 35,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0149.txt",
+    "file_type": ".txt",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 200,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0150.py",
+    "file_type": ".py",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 67,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0151.js",
+    "file_type": ".js",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 30,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0152.csv",
+    "file_type": ".csv",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 170,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0153.json",
+    "file_type": ".json",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 324,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0154.txt",
+    "file_type": ".txt",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 331,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0155.py",
+    "file_type": ".py",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 180,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0156.js",
+    "file_type": ".js",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 336,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0157.csv",
+    "file_type": ".csv",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 286,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0158.json",
+    "file_type": ".json",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 154,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0159.pdf",
+    "file_type": ".pdf",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 197,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0160.docx",
+    "file_type": ".docx",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 305,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0161.md",
+    "file_type": ".md",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 267,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0162.txt",
+    "file_type": ".txt",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 92,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0163.py",
+    "file_type": ".py",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 66,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0164.js",
+    "file_type": ".js",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 316,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0165.csv",
+    "file_type": ".csv",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 215,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0166.json",
+    "file_type": ".json",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 339,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0167.pdf",
+    "file_type": ".pdf",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 30,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0168.py",
+    "file_type": ".py",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 81,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0169.js",
+    "file_type": ".js",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 285,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0170.csv",
+    "file_type": ".csv",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 153,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0171.json",
+    "file_type": ".json",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 208,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0172.pdf",
+    "file_type": ".pdf",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 130,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0173.docx",
+    "file_type": ".docx",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 11,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0174.md",
+    "file_type": ".md",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 52,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0175.txt",
+    "file_type": ".txt",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 61,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0176.py",
+    "file_type": ".py",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 260,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0177.js",
+    "file_type": ".js",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 203,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0178.csv",
+    "file_type": ".csv",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 41,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0179.json",
+    "file_type": ".json",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 121,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0180.pdf",
+    "file_type": ".pdf",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 30,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0181.docx",
+    "file_type": ".docx",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 240,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0182.js",
+    "file_type": ".js",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 255,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0183.csv",
+    "file_type": ".csv",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 131,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0184.json",
+    "file_type": ".json",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 18,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0185.pdf",
+    "file_type": ".pdf",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 199,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0186.docx",
+    "file_type": ".docx",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 288,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0187.md",
+    "file_type": ".md",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 351,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0188.txt",
+    "file_type": ".txt",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 157,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0189.py",
+    "file_type": ".py",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 147,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0190.js",
+    "file_type": ".js",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 23,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0191.csv",
+    "file_type": ".csv",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 55,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0192.json",
+    "file_type": ".json",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 242,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0193.pdf",
+    "file_type": ".pdf",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 167,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0194.docx",
+    "file_type": ".docx",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 175,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0195.md",
+    "file_type": ".md",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 179,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0196.csv",
+    "file_type": ".csv",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 155,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0197.json",
+    "file_type": ".json",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 64,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0198.pdf",
+    "file_type": ".pdf",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 312,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0199.docx",
+    "file_type": ".docx",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 360,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0200.md",
+    "file_type": ".md",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 175,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0201.txt",
+    "file_type": ".txt",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 297,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0202.py",
+    "file_type": ".py",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 86,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0203.js",
+    "file_type": ".js",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 15,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0204.csv",
+    "file_type": ".csv",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 19,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0205.json",
+    "file_type": ".json",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 145,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0206.pdf",
+    "file_type": ".pdf",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 85,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0207.docx",
+    "file_type": ".docx",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 56,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0208.md",
+    "file_type": ".md",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 101,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0209.txt",
+    "file_type": ".txt",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 340,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0210.json",
+    "file_type": ".json",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 314,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0211.pdf",
+    "file_type": ".pdf",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 166,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0212.docx",
+    "file_type": ".docx",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 260,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0213.md",
+    "file_type": ".md",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 92,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0214.txt",
+    "file_type": ".txt",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 356,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0215.py",
+    "file_type": ".py",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 232,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0216.js",
+    "file_type": ".js",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 189,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0217.csv",
+    "file_type": ".csv",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 122,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0218.json",
+    "file_type": ".json",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 93,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0219.pdf",
+    "file_type": ".pdf",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 27,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0220.docx",
+    "file_type": ".docx",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 153,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0221.md",
+    "file_type": ".md",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 142,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0222.txt",
+    "file_type": ".txt",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 255,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0223.py",
+    "file_type": ".py",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 284,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0224.pdf",
+    "file_type": ".pdf",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 11,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0225.docx",
+    "file_type": ".docx",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 251,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0226.md",
+    "file_type": ".md",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 94,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0227.txt",
+    "file_type": ".txt",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 79,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0228.py",
+    "file_type": ".py",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 357,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0229.js",
+    "file_type": ".js",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 134,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0230.csv",
+    "file_type": ".csv",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 98,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0231.json",
+    "file_type": ".json",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 87,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0232.pdf",
+    "file_type": ".pdf",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 45,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0233.docx",
+    "file_type": ".docx",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 253,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0234.md",
+    "file_type": ".md",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 94,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0235.txt",
+    "file_type": ".txt",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 257,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0236.py",
+    "file_type": ".py",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 35,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0237.js",
+    "file_type": ".js",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 181,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0238.docx",
+    "file_type": ".docx",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 34,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0239.md",
+    "file_type": ".md",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 42,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0240.txt",
+    "file_type": ".txt",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 192,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0241.py",
+    "file_type": ".py",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 320,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0242.js",
+    "file_type": ".js",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 131,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0243.csv",
+    "file_type": ".csv",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 161,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0244.json",
+    "file_type": ".json",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 325,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0245.pdf",
+    "file_type": ".pdf",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 318,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0246.docx",
+    "file_type": ".docx",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 131,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0247.md",
+    "file_type": ".md",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 158,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0248.txt",
+    "file_type": ".txt",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 2,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0249.py",
+    "file_type": ".py",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 48,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0250.js",
+    "file_type": ".js",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 194,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0251.csv",
+    "file_type": ".csv",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 3,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0252.md",
+    "file_type": ".md",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 188,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0253.txt",
+    "file_type": ".txt",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 314,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0254.py",
+    "file_type": ".py",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 287,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0255.js",
+    "file_type": ".js",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 303,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0256.csv",
+    "file_type": ".csv",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 57,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0257.json",
+    "file_type": ".json",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 331,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0258.pdf",
+    "file_type": ".pdf",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 140,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0259.docx",
+    "file_type": ".docx",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 221,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0260.md",
+    "file_type": ".md",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 164,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0261.txt",
+    "file_type": ".txt",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 25,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0262.py",
+    "file_type": ".py",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 83,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0263.js",
+    "file_type": ".js",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 13,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0264.csv",
+    "file_type": ".csv",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 106,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0265.json",
+    "file_type": ".json",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 308,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0266.txt",
+    "file_type": ".txt",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 7,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0267.py",
+    "file_type": ".py",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 316,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0268.js",
+    "file_type": ".js",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 188,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0269.csv",
+    "file_type": ".csv",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 117,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0270.json",
+    "file_type": ".json",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 37,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0271.pdf",
+    "file_type": ".pdf",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 205,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0272.docx",
+    "file_type": ".docx",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 104,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0273.md",
+    "file_type": ".md",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 88,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0274.txt",
+    "file_type": ".txt",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 189,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0275.py",
+    "file_type": ".py",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 23,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0276.js",
+    "file_type": ".js",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 151,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0277.csv",
+    "file_type": ".csv",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 339,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0278.json",
+    "file_type": ".json",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 0,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0279.pdf",
+    "file_type": ".pdf",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 172,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0280.py",
+    "file_type": ".py",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 300,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0281.js",
+    "file_type": ".js",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 258,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0282.csv",
+    "file_type": ".csv",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 298,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0283.json",
+    "file_type": ".json",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 349,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0284.pdf",
+    "file_type": ".pdf",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 206,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0285.docx",
+    "file_type": ".docx",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 25,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0286.md",
+    "file_type": ".md",
+    "topic": "education",
+    "topic_labels": [
+      "education"
+    ],
+    "modified_days_ago": 248,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0287.txt",
+    "file_type": ".txt",
+    "topic": "travel",
+    "topic_labels": [
+      "travel"
+    ],
+    "modified_days_ago": 293,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0288.py",
+    "file_type": ".py",
+    "topic": "research",
+    "topic_labels": [
+      "research"
+    ],
+    "modified_days_ago": 308,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0289.js",
+    "file_type": ".js",
+    "topic": "operations",
+    "topic_labels": [
+      "operations"
+    ],
+    "modified_days_ago": 98,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0290.csv",
+    "file_type": ".csv",
+    "topic": "software",
+    "topic_labels": [
+      "software"
+    ],
+    "modified_days_ago": 243,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0291.json",
+    "file_type": ".json",
+    "topic": "energy",
+    "topic_labels": [
+      "energy"
+    ],
+    "modified_days_ago": 35,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0292.pdf",
+    "file_type": ".pdf",
+    "topic": "people",
+    "topic_labels": [
+      "people"
+    ],
+    "modified_days_ago": 246,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0293.docx",
+    "file_type": ".docx",
+    "topic": "logistics",
+    "topic_labels": [
+      "logistics"
+    ],
+    "modified_days_ago": 143,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0294.js",
+    "file_type": ".js",
+    "topic": "climate",
+    "topic_labels": [
+      "climate"
+    ],
+    "modified_days_ago": 26,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0295.csv",
+    "file_type": ".csv",
+    "topic": "security",
+    "topic_labels": [
+      "security"
+    ],
+    "modified_days_ago": 184,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0296.json",
+    "file_type": ".json",
+    "topic": "finance",
+    "topic_labels": [
+      "finance"
+    ],
+    "modified_days_ago": 150,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0297.pdf",
+    "file_type": ".pdf",
+    "topic": "health",
+    "topic_labels": [
+      "health"
+    ],
+    "modified_days_ago": 213,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0298.docx",
+    "file_type": ".docx",
+    "topic": "database",
+    "topic_labels": [
+      "database"
+    ],
+    "modified_days_ago": 58,
+    "near_duplicate": false
+  },
+  {
+    "filename": "record_0299.md",
+    "file_type": ".md",
+    "topic": "cloud",
+    "topic_labels": [
+      "cloud"
+    ],
+    "modified_days_ago": 185,
+    "near_duplicate": false
+  }
+]

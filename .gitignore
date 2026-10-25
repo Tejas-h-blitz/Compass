@@ -16,6 +16,8 @@ htmlcov/
 # Compass Local Databases & Indices
 data/compass.db*
 data/chroma/
+eval/corpus/
+eval/reports/.test_split_started
 
 # Presentation & Local Working Notes
 docs/

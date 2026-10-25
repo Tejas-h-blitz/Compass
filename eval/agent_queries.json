@@ -1,0 +1,2763 @@
+[
+  {
+    "query": "I remember a file on moving goods and monitoring stock; locate it.",
+    "expected": [
+      "record_0097.txt"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".csv files from last 13 days",
+    "expected": [
+      "record_0006.csv",
+      "record_0019.csv",
+      "record_0027.csv",
+      "record_0032.csv",
+      "record_0040.csv",
+      "record_0045.csv",
+      "record_0053.csv",
+      "record_0058.csv",
+      "record_0066.csv",
+      "record_0071.csv",
+      "record_0079.csv",
+      "record_0084.csv",
+      "record_0092.csv",
+      "record_0105.csv",
+      "record_0251.csv"
+    ],
+    "category": "metadata_only",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".csv",
+      "max_days": 13
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "people employee planning",
+    "expected": [
+      "record_0012.py",
+      "record_0026.js",
+      "record_0040.csv",
+      "record_0054.json",
+      "record_0068.pdf",
+      "record_0082.docx",
+      "record_0096.md",
+      "record_0110.txt",
+      "record_0124.py",
+      "record_0138.js",
+      "record_0152.csv",
+      "record_0166.json",
+      "record_0180.pdf",
+      "record_0194.docx",
+      "record_0208.md",
+      "record_0222.txt",
+      "record_0236.py",
+      "record_0250.js",
+      "record_0264.csv",
+      "record_0278.json",
+      "record_0292.pdf"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "researc testing a scientific idea and interpreting results",
+    "expected": [
+      "record_0022.docx"
+    ],
+    "category": "hard_cases",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "inventory",
+    "expected": [
+      "record_0013.js",
+      "record_0027.csv",
+      "record_0041.json",
+      "record_0055.pdf",
+      "record_0069.docx",
+      "record_0083.md",
+      "record_0097.txt",
+      "record_0111.py",
+      "record_0125.js",
+      "record_0139.csv",
+      "record_0153.json",
+      "record_0167.pdf",
+      "record_0181.docx",
+      "record_0195.md",
+      "record_0209.txt",
+      "record_0223.py",
+      "record_0237.js",
+      "record_0251.csv",
+      "record_0265.json",
+      "record_0279.pdf",
+      "record_0293.docx"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "I remember a file on money planning and expected business spending; locate it.",
+    "expected": [
+      "record_0030.py"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".json about cloud from last 60 days",
+    "expected": [
+      "record_0033.json"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".json",
+      "max_days": 60
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".docx about logistics from last 60 days",
+    "expected": [
+      "record_0069.docx"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".docx",
+      "max_days": 60
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "benefits",
+    "expected": [
+      "record_0012.py",
+      "record_0026.js",
+      "record_0040.csv",
+      "record_0054.json",
+      "record_0068.pdf",
+      "record_0082.docx",
+      "record_0096.md",
+      "record_0110.txt",
+      "record_0124.py",
+      "record_0138.js",
+      "record_0152.csv",
+      "record_0166.json",
+      "record_0180.pdf",
+      "record_0194.docx",
+      "record_0208.md",
+      "record_0222.txt",
+      "record_0236.py",
+      "record_0250.js",
+      "record_0264.csv",
+      "record_0278.json",
+      "record_0292.pdf"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Find the notes that explain clean electricity generation and storage.",
+    "expected": [
+      "record_0165.csv"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "transaction",
+    "expected": [
+      "record_0004.py",
+      "record_0018.js",
+      "record_0032.csv",
+      "record_0046.json",
+      "record_0060.pdf",
+      "record_0074.docx",
+      "record_0088.md",
+      "record_0102.txt",
+      "record_0116.py",
+      "record_0130.js",
+      "record_0144.csv",
+      "record_0158.json",
+      "record_0172.pdf",
+      "record_0186.docx",
+      "record_0200.md",
+      "record_0214.txt",
+      "record_0228.py",
+      "record_0242.js",
+      "record_0256.csv",
+      "record_0270.json",
+      "record_0284.pdf",
+      "record_0298.docx"
+    ],
+    "category": "short_keyword",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".pdf files from last 3 days",
+    "expected": [
+      "record_0000.pdf",
+      "record_0008.pdf",
+      "record_0021.pdf",
+      "record_0034.pdf"
+    ],
+    "category": "metadata_only",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".pdf",
+      "max_days": 3
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "health",
+    "expected": [
+      "record_0003.txt",
+      "record_0017.py",
+      "record_0031.js",
+      "record_0045.csv",
+      "record_0059.json",
+      "record_0073.pdf",
+      "record_0087.docx",
+      "record_0101.md",
+      "record_0115.txt",
+      "record_0129.py",
+      "record_0143.js",
+      "record_0157.csv",
+      "record_0171.json",
+      "record_0185.pdf",
+      "record_0199.docx",
+      "record_0213.md",
+      "record_0227.txt",
+      "record_0241.py",
+      "record_0255.js",
+      "record_0269.csv",
+      "record_0283.json",
+      "record_0297.pdf"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".pdf about education from last 90 days",
+    "expected": [
+      "record_0034.pdf",
+      "record_0146.pdf"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".pdf",
+      "max_days": 90
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".csv files from last 7 days",
+    "expected": [
+      "record_0006.csv",
+      "record_0019.csv",
+      "record_0027.csv",
+      "record_0032.csv",
+      "record_0040.csv",
+      "record_0045.csv",
+      "record_0053.csv",
+      "record_0058.csv",
+      "record_0066.csv",
+      "record_0071.csv",
+      "record_0079.csv",
+      "record_0084.csv",
+      "record_0092.csv",
+      "record_0251.csv"
+    ],
+    "category": "metadata_only",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".csv",
+      "max_days": 7
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0056.py",
+    "expected": [
+      "record_0056.py"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Looking for material about protecting accounts and responding to digital threats.",
+    "expected": [
+      "record_0099.pdf"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0063.txt",
+    "expected": [
+      "record_0063.txt"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "evidence",
+    "expected": [
+      "record_0008.pdf",
+      "record_0022.docx",
+      "record_0036.md",
+      "record_0050.txt",
+      "record_0064.py",
+      "record_0078.js",
+      "record_0092.csv",
+      "record_0106.json",
+      "record_0120.pdf",
+      "record_0134.docx",
+      "record_0148.md",
+      "record_0162.txt",
+      "record_0176.py",
+      "record_0190.js",
+      "record_0204.csv",
+      "record_0218.json",
+      "record_0232.pdf",
+      "record_0246.docx",
+      "record_0260.md",
+      "record_0274.txt",
+      "record_0288.py"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "operations process planning",
+    "expected": [
+      "record_0009.docx",
+      "record_0023.md",
+      "record_0037.txt",
+      "record_0051.py",
+      "record_0065.js",
+      "record_0079.csv",
+      "record_0093.json",
+      "record_0107.pdf",
+      "record_0121.docx",
+      "record_0135.md",
+      "record_0149.txt",
+      "record_0163.py",
+      "record_0177.js",
+      "record_0191.csv",
+      "record_0205.json",
+      "record_0219.pdf",
+      "record_0233.docx",
+      "record_0247.md",
+      "record_0261.txt",
+      "record_0275.py",
+      "record_0289.js"
+    ],
+    "category": "ambiguous",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".pdf files from last 3 days",
+    "expected": [
+      "record_0000.pdf",
+      "record_0008.pdf",
+      "record_0021.pdf",
+      "record_0034.pdf"
+    ],
+    "category": "metadata_only",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".pdf",
+      "max_days": 3
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".docx about travel from last 120 days",
+    "expected": [
+      "record_0035.docx"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".docx",
+      "max_days": 120
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".txt about logistics from last 120 days",
+    "expected": [
+      "record_0097.txt"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {
+      "type": ".txt",
+      "max_days": 120
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0133.pdf",
+    "expected": [
+      "record_0133.pdf"
+    ],
+    "category": "exact_filename",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".csv about software from last 90 days",
+    "expected": [
+      "record_0066.csv",
+      "record_0178.csv"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".csv",
+      "max_days": 90
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Which document discusses organizing information for reliable retrieval?",
+    "expected": [
+      "record_0256.csv"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "I remember a file on testing a scientific idea and interpreting results; locate it.",
+    "expected": [
+      "record_0022.docx"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "software code planning",
+    "expected": [
+      "record_0010.md",
+      "record_0024.txt",
+      "record_0038.py",
+      "record_0052.js",
+      "record_0066.csv",
+      "record_0080.json",
+      "record_0094.pdf",
+      "record_0108.docx",
+      "record_0122.md",
+      "record_0136.txt",
+      "record_0150.py",
+      "record_0164.js",
+      "record_0178.csv",
+      "record_0192.json",
+      "record_0206.pdf",
+      "record_0220.docx",
+      "record_0234.md",
+      "record_0248.txt",
+      "record_0262.py",
+      "record_0276.js",
+      "record_0290.csv"
+    ],
+    "category": "ambiguous",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Which document discusses moving goods and monitoring stock?",
+    "expected": [
+      "record_0195.md"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0119.json",
+    "expected": [
+      "record_0119.json"
+    ],
+    "category": "exact_filename",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "cloud server planning",
+    "expected": [
+      "record_0005.js",
+      "record_0019.csv",
+      "record_0033.json",
+      "record_0047.pdf",
+      "record_0061.docx",
+      "record_0075.md",
+      "record_0089.txt",
+      "record_0103.py",
+      "record_0117.js",
+      "record_0131.csv",
+      "record_0145.json",
+      "record_0159.pdf",
+      "record_0173.docx",
+      "record_0187.md",
+      "record_0201.txt",
+      "record_0215.py",
+      "record_0229.js",
+      "record_0243.csv",
+      "record_0257.json",
+      "record_0271.pdf",
+      "record_0285.docx",
+      "record_0299.md"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "student",
+    "expected": [
+      "record_0006.csv",
+      "record_0020.json",
+      "record_0034.pdf",
+      "record_0048.docx",
+      "record_0062.md",
+      "record_0076.txt",
+      "record_0090.py",
+      "record_0104.js",
+      "record_0118.csv",
+      "record_0132.json",
+      "record_0146.pdf",
+      "record_0160.docx",
+      "record_0174.md",
+      "record_0188.txt",
+      "record_0202.py",
+      "record_0216.js",
+      "record_0230.csv",
+      "record_0244.json",
+      "record_0258.pdf",
+      "record_0272.docx",
+      "record_0286.md"
+    ],
+    "category": "short_keyword",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0091.js",
+    "expected": [
+      "record_0091.js"
+    ],
+    "category": "exact_filename",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "spreadsheet about health",
+    "expected": [],
+    "category": "hard_cases",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {
+      "unsupported_type": "spreadsheet"
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Where did I write about teaching plans and student progress?",
+    "expected": [
+      "record_0286.md"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".docx files from last 4 days",
+    "expected": [
+      "record_0001.docx",
+      "record_0009.docx",
+      "record_0014.docx",
+      "record_0022.docx",
+      "record_0035.docx",
+      "record_0048.docx"
+    ],
+    "category": "metadata_only",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".docx",
+      "max_days": 4
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Find the notes that explain teaching plans and student progress.",
+    "expected": [
+      "record_0090.py"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "scaling",
+    "expected": [
+      "record_0005.js",
+      "record_0019.csv",
+      "record_0033.json",
+      "record_0047.pdf",
+      "record_0061.docx",
+      "record_0075.md",
+      "record_0089.txt",
+      "record_0103.py",
+      "record_0117.js",
+      "record_0131.csv",
+      "record_0145.json",
+      "record_0159.pdf",
+      "record_0173.docx",
+      "record_0187.md",
+      "record_0201.txt",
+      "record_0215.py",
+      "record_0229.js",
+      "record_0243.csv",
+      "record_0257.json",
+      "record_0271.pdf",
+      "record_0285.docx",
+      "record_0299.md"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "zzqv no matching archive 5",
+    "expected": [],
+    "category": "hard_cases",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0035.docx",
+    "expected": [
+      "record_0035.docx"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".pdf files from last 9 days",
+    "expected": [
+      "record_0000.pdf",
+      "record_0008.pdf",
+      "record_0021.pdf",
+      "record_0034.pdf",
+      "record_0047.pdf",
+      "record_0055.pdf",
+      "record_0060.pdf",
+      "record_0068.pdf",
+      "record_0073.pdf",
+      "record_0081.pdf",
+      "record_0086.pdf",
+      "record_0094.pdf",
+      "record_0099.pdf",
+      "record_0107.pdf"
+    ],
+    "category": "metadata_only",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".pdf",
+      "max_days": 9
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Which document discusses healthy eating and everyday wellbeing?",
+    "expected": [
+      "record_0045.csv"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Find the notes that explain protecting accounts and responding to digital threats.",
+    "expected": [
+      "record_0015.md"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "travel itinerary planning",
+    "expected": [
+      "record_0007.json",
+      "record_0021.pdf",
+      "record_0035.docx",
+      "record_0049.md",
+      "record_0063.txt",
+      "record_0077.py",
+      "record_0091.js",
+      "record_0105.csv",
+      "record_0119.json",
+      "record_0133.pdf",
+      "record_0147.docx",
+      "record_0161.md",
+      "record_0175.txt",
+      "record_0189.py",
+      "record_0203.js",
+      "record_0217.csv",
+      "record_0231.json",
+      "record_0245.pdf",
+      "record_0259.docx",
+      "record_0273.md",
+      "record_0287.txt"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "near duplicate record_0250.js",
+    "expected": [
+      "record_0012.py",
+      "record_0026.js"
+    ],
+    "category": "hard_cases",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0049.md",
+    "expected": [
+      "record_0049.md"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".docx files from last 10 days",
+    "expected": [
+      "record_0001.docx",
+      "record_0009.docx",
+      "record_0014.docx",
+      "record_0022.docx",
+      "record_0035.docx",
+      "record_0048.docx",
+      "record_0061.docx",
+      "record_0069.docx",
+      "record_0074.docx",
+      "record_0082.docx",
+      "record_0087.docx",
+      "record_0095.docx",
+      "record_0100.docx",
+      "record_0108.docx"
+    ],
+    "category": "metadata_only",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".docx",
+      "max_days": 10
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0000.pdf",
+    "expected": [
+      "record_0000.pdf"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".docx about energy from last 60 days",
+    "expected": [
+      "record_0095.docx",
+      "record_0207.docx"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {
+      "type": ".docx",
+      "max_days": 60
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "travel itinerary planning",
+    "expected": [
+      "record_0007.json",
+      "record_0021.pdf",
+      "record_0035.docx",
+      "record_0049.md",
+      "record_0063.txt",
+      "record_0077.py",
+      "record_0091.js",
+      "record_0105.csv",
+      "record_0119.json",
+      "record_0133.pdf",
+      "record_0147.docx",
+      "record_0161.md",
+      "record_0175.txt",
+      "record_0189.py",
+      "record_0203.js",
+      "record_0217.csv",
+      "record_0231.json",
+      "record_0245.pdf",
+      "record_0259.docx",
+      "record_0273.md",
+      "record_0287.txt"
+    ],
+    "category": "ambiguous",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".json about security from last 60 days",
+    "expected": [
+      "record_0085.json"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {
+      "type": ".json",
+      "max_days": 60
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "testing",
+    "expected": [
+      "record_0010.md",
+      "record_0024.txt",
+      "record_0038.py",
+      "record_0052.js",
+      "record_0066.csv",
+      "record_0080.json",
+      "record_0094.pdf",
+      "record_0108.docx",
+      "record_0122.md",
+      "record_0136.txt",
+      "record_0150.py",
+      "record_0164.js",
+      "record_0178.csv",
+      "record_0192.json",
+      "record_0206.pdf",
+      "record_0220.docx",
+      "record_0234.md",
+      "record_0248.txt",
+      "record_0262.py",
+      "record_0276.js",
+      "record_0290.csv"
+    ],
+    "category": "short_keyword",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0126.docx",
+    "expected": [
+      "record_0126.docx"
+    ],
+    "category": "exact_filename",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "delivery",
+    "expected": [
+      "record_0009.docx",
+      "record_0023.md",
+      "record_0037.txt",
+      "record_0051.py",
+      "record_0065.js",
+      "record_0079.csv",
+      "record_0093.json",
+      "record_0107.pdf",
+      "record_0121.docx",
+      "record_0135.md",
+      "record_0149.txt",
+      "record_0163.py",
+      "record_0177.js",
+      "record_0191.csv",
+      "record_0205.json",
+      "record_0219.pdf",
+      "record_0233.docx",
+      "record_0247.md",
+      "record_0261.txt",
+      "record_0275.py",
+      "record_0289.js"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".pdf about software from last 30 days",
+    "expected": [
+      "record_0094.pdf"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".pdf",
+      "max_days": 30
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".txt about security from last 120 days",
+    "expected": [
+      "record_0029.txt",
+      "record_0141.txt"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".txt",
+      "max_days": 120
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Where did I write about environmental warming and regional weather measurements?",
+    "expected": [
+      "record_0000.pdf"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0098.json",
+    "expected": [
+      "record_0098.json"
+    ],
+    "category": "exact_filename",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "employee",
+    "expected": [
+      "record_0012.py",
+      "record_0026.js",
+      "record_0040.csv",
+      "record_0054.json",
+      "record_0068.pdf",
+      "record_0082.docx",
+      "record_0096.md",
+      "record_0110.txt",
+      "record_0124.py",
+      "record_0138.js",
+      "record_0152.csv",
+      "record_0166.json",
+      "record_0180.pdf",
+      "record_0194.docx",
+      "record_0208.md",
+      "record_0222.txt",
+      "record_0236.py",
+      "record_0250.js",
+      "record_0264.csv",
+      "record_0278.json",
+      "record_0292.pdf"
+    ],
+    "category": "short_keyword",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "finance budget planning",
+    "expected": [
+      "record_0002.md",
+      "record_0016.txt",
+      "record_0030.py",
+      "record_0044.js",
+      "record_0058.csv",
+      "record_0072.json",
+      "record_0086.pdf",
+      "record_0100.docx",
+      "record_0114.md",
+      "record_0128.txt",
+      "record_0142.py",
+      "record_0156.js",
+      "record_0170.csv",
+      "record_0184.json",
+      "record_0198.pdf",
+      "record_0212.docx",
+      "record_0226.md",
+      "record_0240.txt",
+      "record_0254.py",
+      "record_0268.js",
+      "record_0282.csv",
+      "record_0296.json"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "exercise",
+    "expected": [
+      "record_0003.txt",
+      "record_0017.py",
+      "record_0031.js",
+      "record_0045.csv",
+      "record_0059.json",
+      "record_0073.pdf",
+      "record_0087.docx",
+      "record_0101.md",
+      "record_0115.txt",
+      "record_0129.py",
+      "record_0143.js",
+      "record_0157.csv",
+      "record_0171.json",
+      "record_0185.pdf",
+      "record_0199.docx",
+      "record_0213.md",
+      "record_0227.txt",
+      "record_0241.py",
+      "record_0255.js",
+      "record_0269.csv",
+      "record_0283.json",
+      "record_0297.pdf"
+    ],
+    "category": "short_keyword",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "curriculum",
+    "expected": [
+      "record_0006.csv",
+      "record_0020.json",
+      "record_0034.pdf",
+      "record_0048.docx",
+      "record_0062.md",
+      "record_0076.txt",
+      "record_0090.py",
+      "record_0104.js",
+      "record_0118.csv",
+      "record_0132.json",
+      "record_0146.pdf",
+      "record_0160.docx",
+      "record_0174.md",
+      "record_0188.txt",
+      "record_0202.py",
+      "record_0216.js",
+      "record_0230.csv",
+      "record_0244.json",
+      "record_0258.pdf",
+      "record_0272.docx",
+      "record_0286.md"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0105.csv",
+    "expected": [
+      "record_0105.csv"
+    ],
+    "category": "exact_filename",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".json files from last 14 days",
+    "expected": [
+      "record_0007.json",
+      "record_0020.json",
+      "record_0033.json",
+      "record_0041.json",
+      "record_0046.json",
+      "record_0054.json",
+      "record_0059.json",
+      "record_0067.json",
+      "record_0072.json",
+      "record_0080.json",
+      "record_0085.json",
+      "record_0093.json",
+      "record_0098.json",
+      "record_0106.json",
+      "record_0278.json"
+    ],
+    "category": "metadata_only",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {
+      "type": ".json",
+      "max_days": 14
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "security",
+    "expected": [
+      "record_0001.docx",
+      "record_0015.md",
+      "record_0029.txt",
+      "record_0043.py",
+      "record_0057.js",
+      "record_0071.csv",
+      "record_0085.json",
+      "record_0099.pdf",
+      "record_0113.docx",
+      "record_0127.md",
+      "record_0141.txt",
+      "record_0155.py",
+      "record_0169.js",
+      "record_0183.csv",
+      "record_0197.json",
+      "record_0211.pdf",
+      "record_0225.docx",
+      "record_0239.md",
+      "record_0253.txt",
+      "record_0267.py",
+      "record_0281.js",
+      "record_0295.csv"
+    ],
+    "category": "short_keyword",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".txt about travel from last 60 days",
+    "expected": [
+      "record_0063.txt"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {
+      "type": ".txt",
+      "max_days": 60
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Find the notes that explain trip planning and places to stay.",
+    "expected": [
+      "record_0007.json"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".txt about health from last 120 days",
+    "expected": [
+      "record_0003.txt",
+      "record_0227.txt"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".txt",
+      "max_days": 120
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Looking for material about hosting services and growing computing capacity.",
+    "expected": [
+      "record_0271.pdf"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".md about research from last 30 days",
+    "expected": [
+      "record_0036.md"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".md",
+      "max_days": 30
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".md about people from last 90 days",
+    "expected": [
+      "record_0096.md"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".md",
+      "max_days": 90
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".md files from last 5 days",
+    "expected": [
+      "record_0002.md",
+      "record_0010.md",
+      "record_0015.md",
+      "record_0023.md",
+      "record_0028.md",
+      "record_0036.md",
+      "record_0049.md",
+      "record_0062.md"
+    ],
+    "category": "metadata_only",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".md",
+      "max_days": 5
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "temperature",
+    "expected": [
+      "record_0000.pdf",
+      "record_0014.docx",
+      "record_0028.md",
+      "record_0042.txt",
+      "record_0056.py",
+      "record_0070.js",
+      "record_0084.csv",
+      "record_0098.json",
+      "record_0112.pdf",
+      "record_0126.docx",
+      "record_0140.md",
+      "record_0154.txt",
+      "record_0168.py",
+      "record_0182.js",
+      "record_0196.csv",
+      "record_0210.json",
+      "record_0224.pdf",
+      "record_0238.docx",
+      "record_0252.md",
+      "record_0266.txt",
+      "record_0280.py",
+      "record_0294.js"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Looking for material about building and checking computer programs.",
+    "expected": [
+      "record_0052.js"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".md about education from last 30 days",
+    "expected": [
+      "record_0062.md"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".md",
+      "max_days": 30
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "the moving goods and monitoring stock file",
+    "expected": [
+      "record_0041.json"
+    ],
+    "category": "hard_cases",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".docx about cloud from last 120 days",
+    "expected": [
+      "record_0061.docx",
+      "record_0173.docx",
+      "record_0285.docx"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {
+      "type": ".docx",
+      "max_days": 120
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "research experiment planning",
+    "expected": [
+      "record_0008.pdf",
+      "record_0022.docx",
+      "record_0036.md",
+      "record_0050.txt",
+      "record_0064.py",
+      "record_0078.js",
+      "record_0092.csv",
+      "record_0106.json",
+      "record_0120.pdf",
+      "record_0134.docx",
+      "record_0148.md",
+      "record_0162.txt",
+      "record_0176.py",
+      "record_0190.js",
+      "record_0204.csv",
+      "record_0218.json",
+      "record_0232.pdf",
+      "record_0246.docx",
+      "record_0260.md",
+      "record_0274.txt",
+      "record_0288.py"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0084.csv",
+    "expected": [
+      "record_0084.csv"
+    ],
+    "category": "exact_filename",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0007.json",
+    "expected": [
+      "record_0007.json"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".csv about research from last 90 days",
+    "expected": [
+      "record_0092.csv",
+      "record_0204.csv"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".csv",
+      "max_days": 90
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".md about climate from last 90 days",
+    "expected": [
+      "record_0028.md"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".md",
+      "max_days": 90
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "education learning planning",
+    "expected": [
+      "record_0006.csv",
+      "record_0020.json",
+      "record_0034.pdf",
+      "record_0048.docx",
+      "record_0062.md",
+      "record_0076.txt",
+      "record_0090.py",
+      "record_0104.js",
+      "record_0118.csv",
+      "record_0132.json",
+      "record_0146.pdf",
+      "record_0160.docx",
+      "record_0174.md",
+      "record_0188.txt",
+      "record_0202.py",
+      "record_0216.js",
+      "record_0230.csv",
+      "record_0244.json",
+      "record_0258.pdf",
+      "record_0272.docx",
+      "record_0286.md"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "energy solar planning",
+    "expected": [
+      "record_0011.txt",
+      "record_0025.py",
+      "record_0039.js",
+      "record_0053.csv",
+      "record_0067.json",
+      "record_0081.pdf",
+      "record_0095.docx",
+      "record_0109.md",
+      "record_0123.txt",
+      "record_0137.py",
+      "record_0151.js",
+      "record_0165.csv",
+      "record_0179.json",
+      "record_0193.pdf",
+      "record_0207.docx",
+      "record_0221.md",
+      "record_0235.txt",
+      "record_0249.py",
+      "record_0263.js",
+      "record_0277.csv",
+      "record_0291.json"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Where did I write about building and checking computer programs?",
+    "expected": [
+      "record_0150.py"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Looking for material about coordinating work and delivery milestones.",
+    "expected": [
+      "record_0135.md"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".json about operations from last 120 days",
+    "expected": [
+      "record_0093.json"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {
+      "type": ".json",
+      "max_days": 120
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "spreadsheet about operations",
+    "expected": [],
+    "category": "hard_cases",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "unsupported_type": "spreadsheet"
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0014.docx",
+    "expected": [
+      "record_0014.docx"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "health nutrition planning",
+    "expected": [
+      "record_0003.txt",
+      "record_0017.py",
+      "record_0031.js",
+      "record_0045.csv",
+      "record_0059.json",
+      "record_0073.pdf",
+      "record_0087.docx",
+      "record_0101.md",
+      "record_0115.txt",
+      "record_0129.py",
+      "record_0143.js",
+      "record_0157.csv",
+      "record_0171.json",
+      "record_0185.pdf",
+      "record_0199.docx",
+      "record_0213.md",
+      "record_0227.txt",
+      "record_0241.py",
+      "record_0255.js",
+      "record_0269.csv",
+      "record_0283.json",
+      "record_0297.pdf"
+    ],
+    "category": "ambiguous",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "finance",
+    "expected": [
+      "record_0002.md",
+      "record_0016.txt",
+      "record_0030.py",
+      "record_0044.js",
+      "record_0058.csv",
+      "record_0072.json",
+      "record_0086.pdf",
+      "record_0100.docx",
+      "record_0114.md",
+      "record_0128.txt",
+      "record_0142.py",
+      "record_0156.js",
+      "record_0170.csv",
+      "record_0184.json",
+      "record_0198.pdf",
+      "record_0212.docx",
+      "record_0226.md",
+      "record_0240.txt",
+      "record_0254.py",
+      "record_0268.js",
+      "record_0282.csv",
+      "record_0296.json"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".csv about finance from last 30 days",
+    "expected": [
+      "record_0058.csv"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".csv",
+      "max_days": 30
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Looking for material about organizing information for reliable retrieval.",
+    "expected": [
+      "record_0060.pdf"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".pdf about database from last 90 days",
+    "expected": [
+      "record_0060.pdf"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".pdf",
+      "max_days": 90
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "identity",
+    "expected": [
+      "record_0001.docx",
+      "record_0015.md",
+      "record_0029.txt",
+      "record_0043.py",
+      "record_0057.js",
+      "record_0071.csv",
+      "record_0085.json",
+      "record_0099.pdf",
+      "record_0113.docx",
+      "record_0127.md",
+      "record_0141.txt",
+      "record_0155.py",
+      "record_0169.js",
+      "record_0183.csv",
+      "record_0197.json",
+      "record_0211.pdf",
+      "record_0225.docx",
+      "record_0239.md",
+      "record_0253.txt",
+      "record_0267.py",
+      "record_0281.js",
+      "record_0295.csv"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".json about health from last 60 days",
+    "expected": [
+      "record_0059.json"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".json",
+      "max_days": 60
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "zzqv no matching archive 10",
+    "expected": [],
+    "category": "hard_cases",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "database",
+    "expected": [
+      "record_0004.py",
+      "record_0018.js",
+      "record_0032.csv",
+      "record_0046.json",
+      "record_0060.pdf",
+      "record_0074.docx",
+      "record_0088.md",
+      "record_0102.txt",
+      "record_0116.py",
+      "record_0130.js",
+      "record_0144.csv",
+      "record_0158.json",
+      "record_0172.pdf",
+      "record_0186.docx",
+      "record_0200.md",
+      "record_0214.txt",
+      "record_0228.py",
+      "record_0242.js",
+      "record_0256.csv",
+      "record_0270.json",
+      "record_0284.pdf",
+      "record_0298.docx"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".docx files from last 4 days",
+    "expected": [
+      "record_0001.docx",
+      "record_0009.docx",
+      "record_0014.docx",
+      "record_0022.docx",
+      "record_0035.docx",
+      "record_0048.docx"
+    ],
+    "category": "metadata_only",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {
+      "type": ".docx",
+      "max_days": 4
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".docx about security from last 60 days",
+    "expected": [
+      "record_0001.docx",
+      "record_0113.docx"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".docx",
+      "max_days": 60
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Looking for material about environmental warming and regional weather measurements.",
+    "expected": [
+      "record_0196.csv"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".json about energy from last 120 days",
+    "expected": [
+      "record_0067.json",
+      "record_0291.json"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".json",
+      "max_days": 120
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "hotel",
+    "expected": [
+      "record_0007.json",
+      "record_0021.pdf",
+      "record_0035.docx",
+      "record_0049.md",
+      "record_0063.txt",
+      "record_0077.py",
+      "record_0091.js",
+      "record_0105.csv",
+      "record_0119.json",
+      "record_0133.pdf",
+      "record_0147.docx",
+      "record_0161.md",
+      "record_0175.txt",
+      "record_0189.py",
+      "record_0203.js",
+      "record_0217.csv",
+      "record_0231.json",
+      "record_0245.pdf",
+      "record_0259.docx",
+      "record_0273.md",
+      "record_0287.txt"
+    ],
+    "category": "short_keyword",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0042.txt",
+    "expected": [
+      "record_0042.txt"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "database storage planning",
+    "expected": [
+      "record_0004.py",
+      "record_0018.js",
+      "record_0032.csv",
+      "record_0046.json",
+      "record_0060.pdf",
+      "record_0074.docx",
+      "record_0088.md",
+      "record_0102.txt",
+      "record_0116.py",
+      "record_0130.js",
+      "record_0144.csv",
+      "record_0158.json",
+      "record_0172.pdf",
+      "record_0186.docx",
+      "record_0200.md",
+      "record_0214.txt",
+      "record_0228.py",
+      "record_0242.js",
+      "record_0256.csv",
+      "record_0270.json",
+      "record_0284.pdf",
+      "record_0298.docx"
+    ],
+    "category": "ambiguous",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Which document discusses coordinating work and delivery milestones?",
+    "expected": [
+      "record_0037.txt"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".txt files from last 12 days",
+    "expected": [
+      "record_0003.txt",
+      "record_0011.txt",
+      "record_0016.txt",
+      "record_0024.txt",
+      "record_0029.txt",
+      "record_0037.txt",
+      "record_0042.txt",
+      "record_0050.txt",
+      "record_0063.txt",
+      "record_0076.txt",
+      "record_0089.txt",
+      "record_0097.txt",
+      "record_0102.txt",
+      "record_0110.txt",
+      "record_0248.txt",
+      "record_0266.txt"
+    ],
+    "category": "metadata_only",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {
+      "type": ".txt",
+      "max_days": 12
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".pdf about people from last 30 days",
+    "expected": [
+      "record_0068.pdf"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".pdf",
+      "max_days": 30
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "climate temperature planning",
+    "expected": [
+      "record_0000.pdf",
+      "record_0014.docx",
+      "record_0028.md",
+      "record_0042.txt",
+      "record_0056.py",
+      "record_0070.js",
+      "record_0084.csv",
+      "record_0098.json",
+      "record_0112.pdf",
+      "record_0126.docx",
+      "record_0140.md",
+      "record_0154.txt",
+      "record_0168.py",
+      "record_0182.js",
+      "record_0196.csv",
+      "record_0210.json",
+      "record_0224.pdf",
+      "record_0238.docx",
+      "record_0252.md",
+      "record_0266.txt",
+      "record_0280.py",
+      "record_0294.js"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "workflow",
+    "expected": [
+      "record_0009.docx",
+      "record_0023.md",
+      "record_0037.txt",
+      "record_0051.py",
+      "record_0065.js",
+      "record_0079.csv",
+      "record_0093.json",
+      "record_0107.pdf",
+      "record_0121.docx",
+      "record_0135.md",
+      "record_0149.txt",
+      "record_0163.py",
+      "record_0177.js",
+      "record_0191.csv",
+      "record_0205.json",
+      "record_0219.pdf",
+      "record_0233.docx",
+      "record_0247.md",
+      "record_0261.txt",
+      "record_0275.py",
+      "record_0289.js"
+    ],
+    "category": "short_keyword",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "I remember a file on trip planning and places to stay; locate it.",
+    "expected": [
+      "record_0105.csv"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "spreadsheet about education",
+    "expected": [],
+    "category": "hard_cases",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {
+      "unsupported_type": "spreadsheet"
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0021.pdf",
+    "expected": [
+      "record_0021.pdf"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "near duplicate record_0155.py",
+    "expected": [
+      "record_0001.docx",
+      "record_0015.md"
+    ],
+    "category": "hard_cases",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "I remember a file on workplace benefits and time away; locate it.",
+    "expected": [
+      "record_0180.pdf"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Find the notes that explain money planning and expected business spending.",
+    "expected": [
+      "record_0226.md"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "zzqv no matching archive 0",
+    "expected": [],
+    "category": "hard_cases",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "the trip planning and places to stay file",
+    "expected": [
+      "record_0231.json"
+    ],
+    "category": "hard_cases",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "financ money planning and expected business spending",
+    "expected": [
+      "record_0212.docx"
+    ],
+    "category": "hard_cases",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Which document discusses testing a scientific idea and interpreting results?",
+    "expected": [
+      "record_0120.pdf"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "health nutrition planning",
+    "expected": [
+      "record_0003.txt",
+      "record_0017.py",
+      "record_0031.js",
+      "record_0045.csv",
+      "record_0059.json",
+      "record_0073.pdf",
+      "record_0087.docx",
+      "record_0101.md",
+      "record_0115.txt",
+      "record_0129.py",
+      "record_0143.js",
+      "record_0157.csv",
+      "record_0171.json",
+      "record_0185.pdf",
+      "record_0199.docx",
+      "record_0213.md",
+      "record_0227.txt",
+      "record_0241.py",
+      "record_0255.js",
+      "record_0269.csv",
+      "record_0283.json",
+      "record_0297.pdf"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Which document discusses environmental warming and regional weather measurements?",
+    "expected": [
+      "record_0084.csv"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".md about finance from last 90 days",
+    "expected": [
+      "record_0002.md"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".md",
+      "max_days": 90
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".txt about operations from last 60 days",
+    "expected": [
+      "record_0037.txt",
+      "record_0261.txt"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".txt",
+      "max_days": 60
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "cloud server planning",
+    "expected": [
+      "record_0005.js",
+      "record_0019.csv",
+      "record_0033.json",
+      "record_0047.pdf",
+      "record_0061.docx",
+      "record_0075.md",
+      "record_0089.txt",
+      "record_0103.py",
+      "record_0117.js",
+      "record_0131.csv",
+      "record_0145.json",
+      "record_0159.pdf",
+      "record_0173.docx",
+      "record_0187.md",
+      "record_0201.txt",
+      "record_0215.py",
+      "record_0229.js",
+      "record_0243.csv",
+      "record_0257.json",
+      "record_0271.pdf",
+      "record_0285.docx",
+      "record_0299.md"
+    ],
+    "category": "ambiguous",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Where did I write about protecting accounts and responding to digital threats?",
+    "expected": [
+      "record_0211.pdf"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "I remember a file on healthy eating and everyday wellbeing; locate it.",
+    "expected": [
+      "record_0241.py"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "database storage planning",
+    "expected": [
+      "record_0004.py",
+      "record_0018.js",
+      "record_0032.csv",
+      "record_0046.json",
+      "record_0060.pdf",
+      "record_0074.docx",
+      "record_0088.md",
+      "record_0102.txt",
+      "record_0116.py",
+      "record_0130.js",
+      "record_0144.csv",
+      "record_0158.json",
+      "record_0172.pdf",
+      "record_0186.docx",
+      "record_0200.md",
+      "record_0214.txt",
+      "record_0228.py",
+      "record_0242.js",
+      "record_0256.csv",
+      "record_0270.json",
+      "record_0284.pdf",
+      "record_0298.docx"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Where did I write about hosting services and growing computing capacity?",
+    "expected": [
+      "record_0075.md"
+    ],
+    "category": "conceptual",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0070.js",
+    "expected": [
+      "record_0070.js"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "battery",
+    "expected": [
+      "record_0011.txt",
+      "record_0025.py",
+      "record_0039.js",
+      "record_0053.csv",
+      "record_0067.json",
+      "record_0081.pdf",
+      "record_0095.docx",
+      "record_0109.md",
+      "record_0123.txt",
+      "record_0137.py",
+      "record_0151.js",
+      "record_0165.csv",
+      "record_0179.json",
+      "record_0193.pdf",
+      "record_0207.docx",
+      "record_0221.md",
+      "record_0235.txt",
+      "record_0249.py",
+      "record_0263.js",
+      "record_0277.csv",
+      "record_0291.json"
+    ],
+    "category": "short_keyword",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".pdf about climate from last 30 days",
+    "expected": [
+      "record_0000.pdf",
+      "record_0224.pdf"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".pdf",
+      "max_days": 30
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "the building and checking computer programs file",
+    "expected": [
+      "record_0136.txt"
+    ],
+    "category": "hard_cases",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "clou hosting services and growing computing capacity",
+    "expected": [
+      "record_0117.js"
+    ],
+    "category": "hard_cases",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "education learning planning",
+    "expected": [
+      "record_0006.csv",
+      "record_0020.json",
+      "record_0034.pdf",
+      "record_0048.docx",
+      "record_0062.md",
+      "record_0076.txt",
+      "record_0090.py",
+      "record_0104.js",
+      "record_0118.csv",
+      "record_0132.json",
+      "record_0146.pdf",
+      "record_0160.docx",
+      "record_0174.md",
+      "record_0188.txt",
+      "record_0202.py",
+      "record_0216.js",
+      "record_0230.csv",
+      "record_0244.json",
+      "record_0258.pdf",
+      "record_0272.docx",
+      "record_0286.md"
+    ],
+    "category": "ambiguous",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".md files from last 11 days",
+    "expected": [
+      "record_0002.md",
+      "record_0010.md",
+      "record_0015.md",
+      "record_0023.md",
+      "record_0028.md",
+      "record_0036.md",
+      "record_0049.md",
+      "record_0062.md",
+      "record_0075.md",
+      "record_0083.md",
+      "record_0088.md",
+      "record_0096.md",
+      "record_0101.md",
+      "record_0109.md"
+    ],
+    "category": "metadata_only",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".md",
+      "max_days": 11
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "security identity planning",
+    "expected": [
+      "record_0001.docx",
+      "record_0015.md",
+      "record_0029.txt",
+      "record_0043.py",
+      "record_0057.js",
+      "record_0071.csv",
+      "record_0085.json",
+      "record_0099.pdf",
+      "record_0113.docx",
+      "record_0127.md",
+      "record_0141.txt",
+      "record_0155.py",
+      "record_0169.js",
+      "record_0183.csv",
+      "record_0197.json",
+      "record_0211.pdf",
+      "record_0225.docx",
+      "record_0239.md",
+      "record_0253.txt",
+      "record_0267.py",
+      "record_0281.js",
+      "record_0295.csv"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Find the notes that explain workplace benefits and time away.",
+    "expected": [
+      "record_0082.docx"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".csv about database from last 30 days",
+    "expected": [
+      "record_0032.csv"
+    ],
+    "category": "metadata_text",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".csv",
+      "max_days": 30
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".md files from last 5 days",
+    "expected": [
+      "record_0002.md",
+      "record_0010.md",
+      "record_0015.md",
+      "record_0023.md",
+      "record_0028.md",
+      "record_0036.md",
+      "record_0049.md",
+      "record_0062.md"
+    ],
+    "category": "metadata_only",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".md",
+      "max_days": 5
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".txt files from last 6 days",
+    "expected": [
+      "record_0003.txt",
+      "record_0011.txt",
+      "record_0016.txt",
+      "record_0024.txt",
+      "record_0029.txt",
+      "record_0037.txt",
+      "record_0042.txt",
+      "record_0050.txt",
+      "record_0063.txt",
+      "record_0076.txt",
+      "record_0248.txt"
+    ],
+    "category": "metadata_only",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".txt",
+      "max_days": 6
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0028.md",
+    "expected": [
+      "record_0028.md"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0112.pdf",
+    "expected": [
+      "record_0112.pdf"
+    ],
+    "category": "exact_filename",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "research experiment planning",
+    "expected": [
+      "record_0008.pdf",
+      "record_0022.docx",
+      "record_0036.md",
+      "record_0050.txt",
+      "record_0064.py",
+      "record_0078.js",
+      "record_0092.csv",
+      "record_0106.json",
+      "record_0120.pdf",
+      "record_0134.docx",
+      "record_0148.md",
+      "record_0162.txt",
+      "record_0176.py",
+      "record_0190.js",
+      "record_0204.csv",
+      "record_0218.json",
+      "record_0232.pdf",
+      "record_0246.docx",
+      "record_0260.md",
+      "record_0274.txt",
+      "record_0288.py"
+    ],
+    "category": "ambiguous",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".csv about climate from last 30 days",
+    "expected": [
+      "record_0084.csv"
+    ],
+    "category": "metadata_text",
+    "split": "test",
+    "source": "handwritten",
+    "expected_filters": {
+      "type": ".csv",
+      "max_days": 30
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": ".json files from last 8 days",
+    "expected": [
+      "record_0007.json",
+      "record_0020.json",
+      "record_0033.json",
+      "record_0041.json",
+      "record_0046.json",
+      "record_0054.json",
+      "record_0059.json",
+      "record_0067.json",
+      "record_0072.json",
+      "record_0080.json",
+      "record_0085.json",
+      "record_0093.json",
+      "record_0098.json",
+      "record_0106.json",
+      "record_0278.json"
+    ],
+    "category": "metadata_only",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {
+      "type": ".json",
+      "max_days": 8
+    },
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "near duplicate record_0060.pdf",
+    "expected": [
+      "record_0004.py",
+      "record_0018.js"
+    ],
+    "category": "hard_cases",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "logistics inventory planning",
+    "expected": [
+      "record_0013.js",
+      "record_0027.csv",
+      "record_0041.json",
+      "record_0055.pdf",
+      "record_0069.docx",
+      "record_0083.md",
+      "record_0097.txt",
+      "record_0111.py",
+      "record_0125.js",
+      "record_0139.csv",
+      "record_0153.json",
+      "record_0167.pdf",
+      "record_0181.docx",
+      "record_0195.md",
+      "record_0209.txt",
+      "record_0223.py",
+      "record_0237.js",
+      "record_0251.csv",
+      "record_0265.json",
+      "record_0279.pdf",
+      "record_0293.docx"
+    ],
+    "category": "ambiguous",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "record_0077.py",
+    "expected": [
+      "record_0077.py"
+    ],
+    "category": "exact_filename",
+    "split": "dev",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  },
+  {
+    "query": "Where did I write about clean electricity generation and storage?",
+    "expected": [
+      "record_0067.json"
+    ],
+    "category": "conceptual",
+    "split": "test",
+    "source": "template",
+    "expected_filters": {},
+    "modified_now": "2026-10-24"
+  }
+]
